@@ -2,6 +2,7 @@ local frame = 0
 local symbols = {PASSWORD_STEPS}
 local probe_ant = ANT_ATTACK_PROBE
 local probe_ammo = ANT_AMMO_PROBE
+local probe_ant_reaction = ANT_REACTION_PROBE
 local probe_credits = CREDITS_PROBE
 local credit_player_fixture = CREDITS_PLAYER_FIXTURE
 local credits_game_rate = CREDITS_GAME_RATE
@@ -34,6 +35,7 @@ local pickup_actor_frame
 local pickup_actor_slot
 local pickup_screenshot_frame
 local pickup_collected_frame
+local first_ant_emergence
 local debug_buttons = {'up', 'down', 'left', 'right', 'left', 'left', 'left'}
 local function word(address)
     return emu.read(address, mem) + 256 * emu.read(address + 1, mem)
@@ -77,6 +79,35 @@ if probe_ammo then
             frame, address, word(address), value, state['cpu.k'], state['cpu.pc'],
             word(0x0EF8), word(0x0238)))
     end, emu.callbackType.write, 0x0224, 0x0227, emu.cpuType.snes, mem)
+
+    local function contact_event(site, address)
+        emu.addMemoryCallback(function()
+            if frame < submit then return end
+            if site == 'body_emergence' and not first_ant_emergence then
+                first_ant_emergence = frame
+            end
+            local actor = emu.getState()['cpu.x']
+            print(string.format('ANT_CONTACT,%d,%s,%04X,%d,%d,%d,%d,%d,%d,%d,%d,%d',
+                frame, site, actor, word(0x0CC8), word(0x0CF0),
+                word(0x0CC8 + actor), word(0x0CF0 + actor), word(0x0EF8), word(0x0EFA),
+                word(0x0238), word(0x0224), word(0x0226)))
+        end, emu.callbackType.exec, address, address, emu.cpuType.snes, mem)
+    end
+    contact_event('body_idle_before', 0xC1E46B)
+    contact_event('body_idle_after', 0xC1E474)
+    contact_event('body_emergence', 0xC1E4FB)
+    contact_event('body_rise_before', 0xC1E514)
+    contact_event('body_rise_after', 0xC1E51D)
+    contact_event('body_attack_before', 0xC1E61F)
+    contact_event('body_attack_after', 0xC1E628)
+    contact_event('body_recoil_before', 0xC1E672)
+    contact_event('body_recoil_after', 0xC1E67B)
+    contact_event('gas_actor_before', 0xC1F88A)
+    contact_event('gas_actor_after', 0xC1F899)
+    contact_event('plain_actor_before', 0xC1F91D)
+    contact_event('plain_actor_after', 0xC1F926)
+    contact_event('mucus_actor_before', 0xC1F978)
+    contact_event('mucus_actor_after', 0xC1F987)
 end
 
 if heart_pickup_trial then
@@ -214,11 +245,23 @@ emu.addEventCallback(function()
             buttons.b = elapsed % 60 >= 10 and elapsed % 60 < 15
         end
     end
+    if probe_ant_reaction and first_ant_emergence then
+        local elapsed = frame - first_ant_emergence
+        if elapsed == 4 then print('ANT_REACTION_PAD,' .. frame) end
+        if elapsed >= 4 and elapsed < 46 then buttons = {right = true} end
+    end
     emu.setInput(buttons, 0)
 end, emu.eventType.inputPolled)
 
 emu.addEventCallback(function()
     frame = frame + 1
+    if probe_ant_reaction and first_ant_emergence then
+        local elapsed = frame - first_ant_emergence
+        if elapsed >= 1 and elapsed <= 56 then
+            print(string.format('ANT_REACTION,%d,%d,%d,%d,%d,%d,%d', frame, elapsed,
+                word(0x0EF8), word(0x0CC8), word(0x0CCA), word(0x0238), word(0x0EFA)))
+        end
+    end
     if probe_credits and staged_final_boss and not health_fixture_applied and frame >= submit + 450
         and word(0x0EFA) == 16 then
         emu.write(0x0EFA, 1, mem)
@@ -267,11 +310,14 @@ emu.addEventCallback(function()
     local pickup_capture = heart_pickup_trial and pickup_actor_frame and
         ((frame >= pickup_actor_frame and (frame - pickup_actor_frame) % 90 == 0) or
          (pickup_screenshot_frame and frame >= pickup_screenshot_frame and frame <= pickup_screenshot_frame + 16))
+    local emergence_elapsed = first_ant_emergence and frame - first_ant_emergence
+    local emergence_capture = emergence_elapsed == 1 or emergence_elapsed == 9
+        or emergence_elapsed == 25 or emergence_elapsed == 35
     if heart_pickup_trial and pickup_collected_frame and frame == pickup_collected_frame + 1 then
         print(string.format('HEALTH_PICKUP_RESULT,%d,%d', frame, word(0x0EF8)))
     end
     if frame == 1250 or frame == submit - 10 or frame == submit + 150 or frame == submit + 480
-        or credits_capture or debug_capture or pickup_capture or frame == pickup_screenshot_frame then
+        or credits_capture or debug_capture or pickup_capture or emergence_capture or frame == pickup_screenshot_frame then
         local screen = emu.getScreenBuffer()
         local first = screen[0] and 0 or 1
         local f = assert(io.open('SCREEN_PREFIX' .. frame .. '.pixels', 'wb'))

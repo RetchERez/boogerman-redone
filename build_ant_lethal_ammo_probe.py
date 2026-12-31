@@ -17,6 +17,8 @@ def main():
     parser.add_argument('candidate_grid', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('asar', type=Path)
+    parser.add_argument('--snes-r-only', action='store_true',
+                        help='Use exact SNES five-HP controls without the HUD that occupies the helper range')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     tools = ROOT / 'private/m68k-tools'
@@ -27,18 +29,20 @@ def main():
     subprocess.run(['wsl', '-e', 'sh', '-c', command], cwd=tools, check=True, timeout=30)
     helper = (tools.parent / 'ant-lethal-gas-probe.code').read_bytes()
 
+    snes_candidates = ('91FDE25B', '1057F645') if args.snes_r_only else ('27247AC1', '57816DA8')
     for revision, offset, cave, limit, crc, ext in (
         ('genesis', 0x1B408, 0x2F1560, 0x2F1600, '88597330', '.md'),
         ('genesis-europe', 0x1B43E, 0x2F1560, 0x2F1600, '6CC6BEAF', '.md'),
-        ('snes', 0x1F978, 0x93C0, 0x93FC, '27247AC1', '.sfc'),
-        ('snes-europe', 0x1F978, 0x93C0, 0x93FC, '57816DA8', '.sfc'),
+        ('snes', 0x1F978, 0x93C0, 0x93FC, snes_candidates[0], '.sfc'),
+        ('snes-europe', 0x1F978, 0x93C0, 0x93FC, snes_candidates[1], '.sfc'),
     ):
         folder = args.candidate_grid / revision
         clean = (folder / f'clean{ext}').read_bytes()
         verify_identity(clean, revision)
-        rom = (folder / f'HR{ext}').read_bytes()
+        state = 'R' if ext == '.sfc' and args.snes_r_only else 'HR'
+        rom = (folder / f'{state}{ext}').read_bytes()
         if hashes(rom)['crc32'] != crc or any(clean[cave:limit]) or any(rom[cave:limit]):
-            raise GuardError(f'Unexpected Main identity or occupied contact helper range for {revision}')
+            raise GuardError(f'Unexpected {state} identity or occupied contact helper range for {revision}')
         if ext == '.md':
             expected = bytes.fromhex('13FC000000FF023E303C00014EB9000036BA')
             if rom[offset:offset + len(expected)] != expected or not 0 < len(helper) <= limit - cave:

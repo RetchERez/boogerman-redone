@@ -30,7 +30,7 @@ SNES_PASSWORDS = {
 def snes(options, toggle, password_probe, canary, cape_canary, mesen_path, ammo,
          candidate=None, bonus=False, password_steps=None, output=None, ram_init='AllZeros',
          capacity_fixture=False, credits_probe=False, debug_ending_probe=False, native_cape_test=0,
-         top_hud_test=False, plus_two_pickup=False, region='USA', meter_audit=0):
+         top_hud_test=False, plus_two_pickup=False, region='USA', meter_audit=0, ant_reaction=False):
     entry_bonus_test = int(os.environ.get('REDONE_SNES_ENTRY_BONUS', '0'))
     if entry_bonus_test not in (0, 3, 5):
         raise ValueError('Expected SNES entry bonus fixture output 3 or 5')
@@ -71,6 +71,7 @@ def snes(options, toggle, password_probe, canary, cape_canary, mesen_path, ammo,
         lua = lua.replace('PASSWORD_STEPS', ', '.join(map(str, steps)))
         lua = lua.replace('ANT_ATTACK_PROBE', 'true' if password_probe == 'deodor-ant' else 'false')
         lua = lua.replace('ANT_AMMO_PROBE', 'true' if ammo else 'false')
+        lua = lua.replace('ANT_REACTION_PROBE', 'true' if ant_reaction else 'false')
         lua = lua.replace('CREDITS_PROBE', 'true' if credits_probe else 'false', 1)
         lua = lua.replace('CREDITS_PLAYER_FIXTURE', 'true' if os.environ.get('REDONE_CREDITS_PLAYER_FIXTURE') == '1' else 'false', 1)
         lua = lua.replace('CREDITS_GAME_RATE', '50' if region == 'Europe' else '60', 1)
@@ -308,6 +309,8 @@ def main():
     parser.add_argument('--snes-canary', action='store_true')
     parser.add_argument('--cape-canary', action='store_true')
     parser.add_argument('--ammo-probe', action='store_true')
+    parser.add_argument('--ant-reaction', action='store_true',
+                        help='Move away four frames after Deodor Ant starts emerging')
     parser.add_argument('--output', type=Path, help='Isolate private capture output for this run')
     parser.add_argument('--snes-ram-init', choices=('AllZeros', 'AllOnes', 'Random'), default='AllZeros')
     parser.add_argument('--credits-probe', action='store_true', help='Attempt the assisted SNES ending route')
@@ -323,6 +326,8 @@ def main():
     args = parser.parse_args()
     if args.blastem_cpu_frame and args.target != 'blastem':
         parser.error('--blastem-cpu-frame requires BlastEm')
+    if args.ant_reaction and (args.target != 'snes' or not args.ammo_probe or args.core):
+        parser.error('--ant-reaction requires the Mesen Deodor Ant ammo route')
     if args.target == 'snes':
         if args.ammo_probe and args.password_probe != 'deodor-ant':
             parser.error('Use --password-probe deodor-ant with the ammo route')
@@ -337,7 +342,8 @@ def main():
                  ram_init=args.snes_ram_init, capacity_fixture=args.capacity_fixture,
                  credits_probe=args.credits_probe, debug_ending_probe=args.debug_ending_probe,
                  native_cape_test=args.native_cape_test, top_hud_test=args.top_hud_test,
-                 plus_two_pickup=args.plus_two_pickup, region=args.region, meter_audit=args.meter_audit)
+                 plus_two_pickup=args.plus_two_pickup, region=args.region, meter_audit=args.meter_audit,
+                 ant_reaction=args.ant_reaction)
     else:
         genesis(args.target, args.region, args.core, args.options_probe, args.unpaused, args.genesis_candidate,
                 args.output, args.blastem_cpu_frame)

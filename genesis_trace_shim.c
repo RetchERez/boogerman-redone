@@ -72,6 +72,26 @@ static void boogerman_trace(hook_type_t type, int width, unsigned address, unsig
     fprintf(stderr, "ROM_CAVE_ACCESS,%u,%06X,%06X,%d\n", trace_frame, trace_pc, address, width);
   if (type == HOOK_M68K_E)
   {
+    if ((address == 0x0036BA || address == 0x0036F4) &&
+        trace_word(work_ram + 0x0254) == 8 && getenv("REDONE_ANT_CONTACT_AUDIT"))
+    {
+      unsigned sp = m68k_get_reg(M68K_REG_SP) & 0xFFFF;
+      fprintf(stderr, "ANT68K_CONTACT,%u,%06X,%04X%04X,%06X,%u,%u,%u\n",
+        trace_frame, address, trace_word(work_ram + sp),
+        trace_word(work_ram + ((sp + 2) & 0xFFFF)),
+        m68k_get_reg(M68K_REG_A4) & 0xFFFFFF, trace_word(work_ram + 0x1A3E),
+        trace_word(work_ram + 0x1A96), trace_word(work_ram + 0x0248));
+    }
+    if (address == (vdp_pal ? 0x01946E : 0x019438) &&
+        trace_word(work_ram + 0x0254) == 8 && getenv("REDONE_ANT_CONTACT_AUDIT"))
+    {
+      unsigned actor = m68k_get_reg(M68K_REG_A4) & 0xFFFF;
+      if (actor <= 0xFFD8)
+        fprintf(stderr, "ANT68K_RISE,%u,%06X,%04X,%u,%u,%u,%u,%u\n",
+          trace_frame, address, actor, trace_word(work_ram + 0x1A3E),
+          trace_word(work_ram + 0x1A2E), trace_word(work_ram + 0x1A30),
+          trace_word(work_ram + actor + 0x20), trace_word(work_ram + actor + 0x22));
+    }
     if (!seeded_bonus_entry && getenv("REDONE_ENTRY_BONUS") && trace_word(work_ram + 0x0254) == 16 &&
         (address == 0x007FCC || address == 0x008002))
     {
