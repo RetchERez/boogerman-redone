@@ -1,16 +1,16 @@
-# Boogerman: Redone development source
+# Boogerman: Redone v1.0
 
 By RetchERezzed
 
 ## Release layout
 
-Boogerman: Redone uses one repository for Genesis USA, Genesis Europe, SNES USA and SNES Europe. Redone v1.0 Main adds the heart HUD and replaces the health pickup art with hearts. It uses the original gameplay balance. Default Health Cape is an optional visual change. The planned release has one BPS archive per console with named USA and Europe folders.
+Redone v1.0 adds a top-center heart HUD and replaces the health pickup artwork with hearts. Main keeps the cape red between the original damage flashes. Default Health Cape restores the original health-dependent colors. Both editions retain the original gameplay balance.
 
-The development builds are in QA. Release checks cover the exact HUD-only builds and supported routes. Rebalance research is reserved for a later version. The repository remains private during this work. The release will include original patch source, installation instructions, target hashes and QA results.
+Download one BPS ZIP for your console from [the v1.0 release](https://github.com/RetchERez/boogerman-redone/releases/tag/v1.0). Each ZIP has separate USA and Europe folders. See the [release QA report](RELEASE_QA.md) for tested cartridge revisions, results and coverage. Rebalance is reserved for a later version.
 
-Apply one clean-base BPS to the matching headerless cartridge dump. Apply an add-on only to the named source build. A clean-base patch and an add-on have different expected source hashes.
+Apply **Main** to the matching clean headerless cartridge dump. For the original cape colors, apply **Main with Default Health Cape** to a clean cartridge, or apply the **Default Health Cape for Main** add-on to the exact Main build. Choose one patching route.
 
-This source checkpoint contains the exact-base builder, original health-bar code, and emulator probes used for the playable Healthbar Only development builds. See the QA reports for measured results and outstanding gates.
+The source includes the exact-base builder, original HUD and pickup art code, and the emulator probes used to review the builds.
 
 ## Layout
 

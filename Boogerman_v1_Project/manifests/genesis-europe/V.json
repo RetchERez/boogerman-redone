@@ -1,1 +1,25 @@
-{"platform":"genesis-europe","base_crc32":"DBC4340C","module":"V","status":"pending_rom_trace","review":"","edits":[]}
+{
+  "platform": "genesis-europe",
+  "base_crc32": "DBC4340C",
+  "module": "V",
+  "status": "verified",
+  "review": "H and HV evaluated against clean in Gens 11b and Genesis Plus GX. GNU m68k split-boot rebuild matches H.",
+  "edits": [
+    {
+      "offset": "0x000978",
+      "expected": "6700002c",
+      "replacement": "6600001a",
+      "purpose": "Use the native low-health cape color branch",
+      "trace_id": "HUD-GENESIS-EU",
+      "qa_id": "HUD-GENESIS-EU"
+    },
+    {
+      "offset": "0x2F11FF",
+      "expected": "00",
+      "replacement": "01",
+      "purpose": "Use the native bonus cape colors",
+      "trace_id": "HUD-GENESIS-EU",
+      "qa_id": "HUD-GENESIS-EU"
+    }
+  ]
+}

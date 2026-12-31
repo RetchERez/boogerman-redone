@@ -27,21 +27,22 @@ def readme(console, reports):
         'By RetchERezzed',
         '',
         'Main adds a heart HUD and replaces the health pickup artwork with hearts. '
+        'The player cape stays red outside the original damage flash. '
         'Gameplay balance follows the original cartridge.',
         '',
         'Apply Main to the matching clean headerless cartridge with a BPS patcher. '
         'To use the original health-dependent cape colors, apply Main with Default Health Cape '
         'to a clean cartridge, or apply the Default Health Cape add-on to the exact Main build.',
         '',
-        'Start from the listed source for the patch you choose.',
+        'Start from the listed source for the patch you choose. Use one clean-base patch per cartridge.',
     ]
     for folder, report in reports:
         lines.extend(('', f'## {folder}', '',
-                      '| Image | CRC32 | SHA-256 |', '| --- | --- | --- |'))
+                      '| Image | Bytes | CRC32 | SHA-256 |', '| --- | ---: | --- | --- |'))
         for state, title in (('clean', 'Clean cartridge'), ('H', 'Main'),
                              ('HV', 'Main with Default Health Cape')):
             identity = report['states'][state]['hashes']
-            lines.append(f'| {title} | `{identity["crc32"]}` | `{identity["sha256"]}` |')
+            lines.append(f'| {title} | {identity["size"]:,} | `{identity["crc32"]}` | `{identity["sha256"]}` |')
     return '\n'.join(lines) + '\n'
 
 

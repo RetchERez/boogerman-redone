@@ -2,7 +2,7 @@
 
 By RetchERezzed
 
-See the [design and evidence audit](Boogerman_Redone_v1.0_Audit.md) for the playable build review, follow-up traces, and outstanding release gates.
+The v1.0 release uses targeted HUD testing on both Genesis regions and both SNES regions. Full playthroughs and the gameplay rebalance moved outside this release scope. The CP07 row below records the original scope. See [release QA](RELEASE_QA.md) for the exact v1.0 checks.
 
 ## Patch lineup
 

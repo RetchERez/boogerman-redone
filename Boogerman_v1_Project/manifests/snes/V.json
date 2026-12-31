@@ -2,7 +2,16 @@
   "platform": "snes",
   "base_crc32": "1899AAFF",
   "module": "V",
-  "status": "pending_rom_trace",
-  "review": "",
-  "edits": []
+  "status": "verified",
+  "review": "H and HV evaluated against clean in Snes9x and Mesen. Asar rebuild matches H.",
+  "edits": [
+    {
+      "offset": "0x0093FE",
+      "expected": "00",
+      "replacement": "01",
+      "purpose": "Use the original health-dependent cape palette",
+      "trace_id": "HUD-SNES-USA",
+      "qa_id": "HUD-SNES-USA"
+    }
+  ]
 }

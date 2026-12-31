@@ -2,7 +2,24 @@
   "platform": "genesis",
   "base_crc32": "1A7A2BEC",
   "module": "V",
-  "status": "pending_rom_trace",
-  "review": "",
-  "edits": []
+  "status": "verified",
+  "review": "H and HV evaluated against clean in Gens 11b and Genesis Plus GX. GNU m68k rebuild matches H.",
+  "edits": [
+    {
+      "offset": "0x000978",
+      "expected": "6700002c",
+      "replacement": "6600001a",
+      "purpose": "Use the native low-health cape color branch",
+      "trace_id": "HUD-GENESIS-USA",
+      "qa_id": "HUD-GENESIS-USA"
+    },
+    {
+      "offset": "0x2F11FF",
+      "expected": "00",
+      "replacement": "01",
+      "purpose": "Use the native bonus cape colors",
+      "trace_id": "HUD-GENESIS-USA",
+      "qa_id": "HUD-GENESIS-USA"
+    }
+  ]
 }
