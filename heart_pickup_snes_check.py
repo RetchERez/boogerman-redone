@@ -15,6 +15,7 @@ def main():
     parser.add_argument('image', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('stages', nargs='+')
+    parser.add_argument('--region', choices=('USA', 'Europe'), default='USA')
     parser.add_argument('--assist-position', action='store_true')
     parser.add_argument('--showcase', action='store_true', help='Move the test pickup clear of the foreground')
     parser.add_argument('--start-hp', type=int, choices=range(1, 6), help='Seed the health comparison at contact')
@@ -36,7 +37,7 @@ def main():
     def check(stage):
         tag = stage.lower().replace(' ', '-')
         folder = snes(False, 'y', tag, False, False, mesen, False, args.image,
-                      password_steps=passwords[stage], output=args.output / tag)
+                      password_steps=passwords[stage], output=args.output / tag, region=args.region)
         lines = (folder / 'stdout.log').read_text(encoding='utf-8').splitlines()
         return stage, [line for line in lines if line.startswith('HEALTH_PICKUP_')]
 

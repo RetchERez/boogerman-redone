@@ -13,6 +13,7 @@ hirom
 !FirstGlyph = $0075
 !GlyphAddress = $63A8
 !CapacityDescriptor = $C093FC
+!HeartMeterArtSize = $0050
 
 assert read3($C04ECF) == $357F20, "Unexpected native HUD asset call"
 assert read3($C08171) == $831820, "Unexpected native HUD upload call"
@@ -89,6 +90,11 @@ LoadHealthbarGraphics:
     phx
     lda #!GlyphAddress
     sta $2116
+if defined("EnableStageArtDma")
+    ldx #HealthbarTiles
+    lda #!HeartMeterArtSize
+    jsr SendStageArt
+else
     ldx #$0000
 .tileWords:
     lda.l HealthbarTiles,x
@@ -96,6 +102,7 @@ LoadHealthbarGraphics:
     inx #2
     cpx.w #HealthbarTilesEnd-HealthbarTiles
     bcc .tileWords
+endif
     lda #!GlyphAddress
     sta $2116
 if defined("EnableQueuedHeartTrial")
@@ -527,7 +534,10 @@ assert HealthbarTilesEnd-HealthbarTiles == $0090
 assert pc() <= $C09400
 
 if defined("EnableHeartPickup")
-if defined("EnableQueuedHeartTrial")
+if defined("EnableStageArtDma")
+    assert pc() <= $C09234
+    org $C09234
+elseif defined("EnableQueuedHeartTrial")
     assert pc() <= $C09244
     org $C09244
 else
@@ -549,6 +559,21 @@ LoadHeartPickup:
     ; OBJ bank 1, tile $4E, with the lower pair one tile row later.
     lda #$14E0
     sta $2116
+if defined("EnableStageArtDma")
+    ldx #HeartPickupTiles
+    lda #$0040
+    jsr SendStageArt
+    lda #$15E0
+    sta $2116
+    ldx #HeartPickupTiles+$0040
+    lda #$0040
+    jsr SendStageArt
+    lda #$1E40
+    sta $2116
+    ldx #HeartPickupTiles+$0080
+    lda #$0020
+    jsr SendStageArt
+else
     ldx #$0000
 .upper:
     lda.l HeartPickupTiles,x
@@ -572,11 +597,28 @@ LoadHeartPickup:
     inx #2
     cpx #$00A0
     bcc .small
+endif
 .done:
     plx
     pla
     plp
     rts
+if defined("EnableStageArtDma")
+SendStageArt:
+    ; Both callers are in the native stage graphics loader.
+    ; A holds the byte count and X holds the source in bank C0.
+    sta $4305
+    stx $4302
+    lda #$1801
+    sta $4300
+    sep #$20
+    lda #$C0
+    sta $4304
+    lda #$01
+    sta $420B
+    rep #$20
+    rts
+endif
 HeartPickupTiles:
     incbin "snes_heart_pickup.4bpp"
     assert pc()-HeartPickupTiles == $A0

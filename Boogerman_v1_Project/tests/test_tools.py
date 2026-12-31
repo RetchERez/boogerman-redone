@@ -167,6 +167,20 @@ class Tests(unittest.TestCase):
             self.assertRaises(ValueError,ct.compare,a,c,fields)
             c.write_text("frame,input_mask,logical_hp\n0,0,2\n2,1,1\n")
             self.assertRaises(ValueError,ct.compare,a,c,fields)
+
+    def test_snes_route_rejects_different_controller_input(self):
+        with tempfile.TemporaryDirectory() as temp:
+            clean = pathlib.Path(temp) / "clean.csv"
+            candidate = pathlib.Path(temp) / "candidate.csv"
+            header = ",".join(ct.SNES_ROUTE_FIELDS) + "\n"
+            clean.write_text(header + "4200,,32,328,2,1,2,0,5\n4201,B,32,328,2,1,2,0,5\n")
+            candidate.write_text(clean.read_text())
+            self.assertTrue(ct.compare(clean, candidate, ct.SNES_ROUTE_FIELDS,
+                                       input_field="input")["passes_selected_trace"])
+            candidate.write_text(header + "4200,,32,328,2,1,2,0,5\n4201,Right+B,32,328,2,1,2,0,5\n")
+            with self.assertRaisesRegex(ValueError, "Input mismatch at frame 4201"):
+                ct.compare(clean, candidate, ct.SNES_ROUTE_FIELDS, input_field="input")
+
     def test_research_tables(self):
         root=pathlib.Path(__file__).resolve().parents[1]
         with (root/"reference/stage_access.csv").open(newline="") as f:

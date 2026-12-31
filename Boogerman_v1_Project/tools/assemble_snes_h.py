@@ -30,7 +30,7 @@ SNES_PICKUP_HOOKS = {
 
 def assemble(rom, asar, staging, cape_option=False, capacity_probe=False, labeled_meter=False,
              warm_status=False, platform='snes', native_cape=False, heart_pickup=False,
-             score_shadow_heart_trial=False, queued_heart_trial=False):
+             score_shadow_heart_trial=False, queued_heart_trial=False, stage_art_dma=False):
     base = rom.read_bytes()
     if platform not in ('snes', 'snes-europe'):
         raise GuardError('Expected an SNES revision')
@@ -58,6 +58,8 @@ def assemble(rom, asar, staging, cape_option=False, capacity_probe=False, labele
             raise GuardError('The dedicated HUD transfer trial requires the heart meter and capacity descriptor')
         hooks[0x8165] = bytes.fromhex('4cb681')
         hooks[0x519E] = bytes.fromhex('8d020260')
+    if stage_art_dma and not queued_heart_trial:
+        raise GuardError('Stage artwork DMA requires the dedicated centered heart trial')
     for offset, expected in hooks.items():
         if base[offset:offset + len(expected)] != expected:
             raise GuardError(f'Unexpected hook bytes at {offset:06X}')
@@ -97,6 +99,8 @@ def assemble(rom, asar, staging, cape_option=False, capacity_probe=False, labele
     artwork_palettes = artwork_palettes or (palette,) * len(tiles)
     art = b''.join(encode_snes(tuple(row.translate(colors) for row in tile))[:16]
                    for tile, colors in zip(tiles, artwork_palettes, strict=True))
+    if stage_art_dma and len(art) != 0x50:
+        raise GuardError('Unexpected artwork size for the stage DMA transfer')
     art = art.ljust(0x90, b'\x00')
     (staging / 'snes_bar.2bpp').write_bytes(art)
     target.write_bytes(base)
@@ -118,6 +122,8 @@ def assemble(rom, asar, staging, cape_option=False, capacity_probe=False, labele
         options.append('-DEnableScoreShadowHeartTrial=1')
     if queued_heart_trial:
         options.append('-DEnableQueuedHeartTrial=1')
+    if stage_art_dma:
+        options.append('-DEnableStageArtDma=1')
     result = subprocess.run([str(asar.resolve()), *options, asm.name, target.name],
                             cwd=staging, capture_output=True, text=True, timeout=30)
     (staging / 'asar.log').write_text(result.stdout + result.stderr, encoding='utf-8')
@@ -151,8 +157,9 @@ if __name__ == '__main__':
     trial.add_argument('--score-shadow-heart-trial', action='store_true', help='Test meter preparation outside NMI')
     trial.add_argument('--queued-heart-trial', action='store_true',
                        help='Test a centered meter with a dedicated transfer when the native queue is empty')
+    parser.add_argument('--stage-art-dma', action='store_true', help='Test short DMA uploads during native stage graphics loading')
     args = parser.parse_args()
     print(json.dumps(assemble(args.rom, args.asar, args.staging, args.cape_option,
                               args.capacity_probe, args.labeled_meter, args.warm_status, args.platform,
                               args.native_cape, args.heart_pickup, args.score_shadow_heart_trial,
-                              args.queued_heart_trial), indent=2))
+                              args.queued_heart_trial, args.stage_art_dma), indent=2))
