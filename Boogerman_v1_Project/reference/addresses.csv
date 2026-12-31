@@ -1,0 +1,122 @@
+platform,variant,kind,address,published_value_or_context,status,source
+Genesis,USA,WRAM,FF1A3E,0002 health cheat,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF0248,0030 invulnerability cheat,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF0249,10 invulnerability cheat,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF023C,0020 ammo,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF023E,0020 ammo,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF022E,0002 lives word cheat versus byte label,conflicting width,GameHacking 14839 and recomp
+Genesis,USA,WRAM,FF0232,0099 plungers word cheat; recomp new-game helper clears byte,conflicting width; verify adjacent fields,GameHacking 14839
+Genesis,USA,WRAM,FF0240,01 power-up,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF0241,01 power-up,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF1A97,enemy health,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF1AEF,enemy health,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF1B47,enemy health,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF1B9F,enemy health,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF1BF7,enemy health,trace required,GameHacking 14839
+Genesis,USA,WRAM,FF0254,current level word,source label not runtime verified,BoogermanRecomp
+Genesis,USA,WRAM,FF0244,requested level word,source label not runtime verified,BoogermanRecomp
+Genesis,USA,WRAM,FF0284,fade flags word,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,00506E,level copy,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,006EFE,56-entry level table,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,000210,reset,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,004DF0,VBlank,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,006BDE,HBlank,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,0155AC,START toilet,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,002CDA,spawn,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,003848,object pointer table,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,0031B2,object loop,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,004970,secondary object dispatch,source label not runtime verified,BoogermanRecomp
+Genesis,Europe,ROM,09CBC4,resource table 267 longs,EU only verify USA independently,boogerman-rom-tools
+Genesis,Europe,ROM,0013C6,decompressor,EU only,boogerman-rom-tools
+Genesis,Europe,ROM,0013E8,decompressor entry,EU only,boogerman-rom-tools
+Genesis,Europe,ROM,006C14,HBlank,EU only,boogerman-rom-tools
+SNES,USA,WRAM,7E0EF8,02 health cheat,trace required,GameHacking 42376
+SNES,USA,WRAM,7E0238,FF invulnerability,trace required,GameHacking 42376
+SNES,USA,WRAM,7E0224,20 mucus,trace required,GameHacking 42376
+SNES,USA,WRAM,7E0226,20 gas,trace required,GameHacking 42376
+SNES,USA,WRAM,7E0216,09 lives,trace required,GameHacking 42376
+SNES,USA,WRAM,7E021A,99 plungers,trace required,GameHacking 42376
+SNES,USA,WRAM,7E0228,01 milk,trace required,GameHacking 42376
+SNES,USA,WRAM,7E022A,01 chili,trace required,GameHacking 42376
+Genesis,USA candidate,Game Genie decoded CPU,003780,0000 replacement only; infinite-health group (4 codes),decode derived; original unknown,GameHacking AA5T-AAEA
+Genesis,USA candidate,Game Genie decoded CPU,003734,0000 replacement only; infinite-health group (4 codes),decode derived; original unknown,GameHacking AA5T-AABY
+Genesis,USA candidate,Game Genie decoded CPU,0036E2,0000 replacement only; infinite-health group (4 codes),decode derived; original unknown,GameHacking AA5A-AAHC
+Genesis,USA candidate,Game Genie decoded CPU,00A08A,0000 replacement only; infinite-health group (4 codes),decode derived; original unknown,GameHacking ACTA-AAEL
+Genesis,USA candidate,Game Genie decoded CPU,0036E4,4268 replacement only; one-hit enemy/boss damage candidate,decode derived; original unknown,GameHacking PA5A-AE1E
+Genesis,USA candidate,Game Genie decoded CPU,000982,0000 replacement only; invulnerability candidate,decode derived; original unknown,GameHacking AAET-AAEC
+Genesis,USA candidate,Game Genie decoded CPU,003774,4E75 replacement only; invulnerability group,decode derived; original unknown,GameHacking RY5T-A6XY
+Genesis,USA candidate,Game Genie decoded CPU,003728,4E75 replacement only; invulnerability group,decode derived; original unknown,GameHacking RY5T-A6VJ
+Genesis,USA candidate,Game Genie decoded CPU,0036D2,4E75 replacement only; invulnerability group,decode derived; original unknown,GameHacking RY5A-A60W
+Genesis,USA candidate,Game Genie decoded CPU,00A16E,6006 replacement only; retain mucus upgrade after death,decode derived; original unknown,GameHacking A4TT-AA5R
+Genesis,USA candidate,Game Genie decoded CPU,00A048,6006 replacement only; retain mucus upgrade after enemy contact,decode derived; original unknown,GameHacking A4TA-AA4J
+Genesis,USA candidate,Game Genie decoded CPU,00A176,6006 replacement only; retain pepper after death,decode derived; original unknown,GameHacking A4TT-AA50
+Genesis,USA candidate,Game Genie decoded CPU,00A050,6006 replacement only; retain pepper after enemy contact,decode derived; original unknown,GameHacking A4TA-AA4T
+Genesis,USA candidate,Game Genie decoded CPU,00A15E,6006 replacement only; retain plungers after death,decode derived; original unknown,GameHacking A4TT-AA48
+Genesis,USA candidate,Game Genie decoded CPU,0035DC,6004 replacement only; infinite tries,decode derived; original unknown,GameHacking AT4T-AA86
+Genesis,USA candidate,Game Genie decoded CPU,00F0AE,0000 replacement only; mucus flick cost,decode derived; original unknown,GameHacking AD2A-AAFR
+Genesis,USA candidate,Game Genie decoded CPU,00F40A,0000 replacement only; charged burp cost,decode derived; original unknown,GameHacking AD4A-AAAL
+Genesis,USA candidate,Game Genie decoded CPU,00FA0C,0000 replacement only; charged fart cost,decode derived; original unknown,GameHacking AD7A-AAAN
+Genesis,USA candidate,Game Genie decoded CPU,000980,4E75 replacement only; alternate invulnerability,decode derived; original unknown,GameHacking RYET-A6YA
+SNES,USA candidate,Game Genie decoded CPU,C01147,B9 replacement only; infinite health candidate,decode derived; original unknown,GameHacking 8BF0-5FAD
+SNES,USA candidate,Game Genie decoded CPU,C0009F,F0 replacement only; invulnerability,decode derived; original unknown,GameHacking EDDB-77AD
+SNES,USA candidate,Game Genie decoded CPU,C0113F,A0 replacement only; protection from many attacks,decode derived; original unknown,GameHacking CDF7-57AD
+SNES,USA candidate,Game Genie decoded CPU,C11CD1,01 replacement only; chili granted on damage,decode derived; original unknown,GameHacking DFF2-7D05
+SNES,USA candidate,Game Genie decoded CPU,C11CCB,01 replacement only; milk granted on damage,decode derived; original unknown,GameHacking DFFA-74A5
+SNES,USA candidate,Game Genie decoded CPU,C01049,00 replacement only; infinite tries,decode derived; original unknown,GameHacking DDF0-740D
+SNES,USA candidate,Game Genie decoded CPU,C173EE,00 replacement only; mucus flick cost,decode derived; original unknown,GameHacking DD53-E760
+SNES,USA candidate,Game Genie decoded CPU,C174AB,00 replacement only; loogie cost,decode derived; original unknown,GameHacking DD5C-74A9
+SNES,USA candidate,Game Genie decoded CPU,C17575,00 replacement only; regular belch cost,decode derived; original unknown,GameHacking DD55-5F09
+SNES,USA candidate,Game Genie decoded CPU,C17A2C,00 replacement only; regular fart cost,decode derived; original unknown,GameHacking DD54-87D1
+Genesis,USA candidate,ROM cheat,006D9A,6000 debug,trace required,GameHacking 14839
+Genesis,USA candidate,ROM cheat,008C4C,6000 instant beat,trace required,GameHacking 14839
+Genesis,USA candidate,ROM cheat,008B78,6000 auto input,trace required,GameHacking 14839
+Genesis,USA candidate,Game Genie decoded CPU,0092FC,01A8 replacement only; jump magnitude lead,decode derived; original unknown,GameHacking ZCKA-ACH6
+Genesis,USA candidate,Game Genie decoded CPU,000A26,6078 replacement only; multi-resource cheat; unknown scope,decode derived; original unknown,GameHacking SAFA-AA3G
+Genesis,USA candidate,Game Genie decoded CPU,012380,0000 replacement only; fire attack resource lead,decode derived; original unknown,GameHacking AAVT-CAEA
+Genesis,USA candidate,Game Genie decoded CPU,00F1B0,0000 replacement only; loogie resource cost,decode derived; original unknown,GameHacking AD2T-AAFT
+Genesis,USA candidate,Game Genie decoded CPU,00F1B2,6002 replacement only; mucus-related cheat; ambiguous label,decode derived; original unknown,GameHacking AM2T-AA7W
+Genesis,USA candidate,Game Genie decoded CPU,00F2C8,0000 replacement only; ordinary burp resource cost,decode derived; original unknown,GameHacking AD3A-AAGJ
+Genesis,USA candidate,Game Genie decoded CPU,00F8C4,0000 replacement only; ordinary fart resource cost,decode derived; original unknown,GameHacking AD6A-AAGE
+Genesis,USA candidate,Game Genie decoded CPU,012510,0000 replacement only; charged fiery attack resource cost,decode derived; original unknown,GameHacking AAWT-CAAT
+Genesis,USA candidate,Game Genie decoded CPU,0092FC,0A0B replacement only; jump lead multi-variable,decode derived; original unknown,GameHacking BRKA-AYH6
+Genesis,USA candidate,Game Genie decoded CPU,0155AE,0025 replacement only; new game tries count candidate,decode derived; original unknown,GameHacking EZLT-CAFR
+Genesis,USA candidate,Game Genie decoded CPU,0155AE,0009 replacement only; new game tries count candidate,decode derived; original unknown,GameHacking BFLT-CAFR
+Genesis,USA candidate,Game Genie decoded CPU,0092FC,01E4 replacement only; jump magnitude lead,decode derived; original unknown,GameHacking 6WKA-ACH6
+Genesis,USA candidate,Game Genie decoded CPU,0045B6,6002 replacement only; fall check bypass lead; never implement global bypass,decode derived; original unknown,GameHacking AKCT-AA70
+SNES,USA candidate,Game Genie decoded CPU,C19DB0,00 replacement only; ordinary chili gas resource cost,decode derived; original unknown,GameHacking DDB8-5DD5
+SNES,USA candidate,Game Genie decoded CPU,C118F4,00 replacement only; rocket gas cost,decode derived; original unknown,GameHacking DDFE-7FD1
+SNES,USA candidate,Game Genie decoded CPU,C17667,00 replacement only; charged standing gas cost,decode derived; original unknown,GameHacking DD51-8FA9
+SNES,USA candidate,Game Genie decoded CPU,C19E9E,00 replacement only; charged chili gas cost,decode derived; original unknown,GameHacking DDBB-8765
+SNES,USA candidate,Game Genie decoded CPU,C17B22,00 replacement only; charged crouch gas cost,decode derived; original unknown,GameHacking DD54-ED61
+SNES,USA candidate,Game Genie decoded CPU,C17B24,AD replacement only; gas resource route,decode derived; original unknown,GameHacking C254-EFD1
+SNES,USA candidate,Game Genie decoded CPU,C173F0,AD replacement only; mucus resource route,decode derived; original unknown,GameHacking C25E-EDD0
+SNES,USA candidate,Game Genie decoded CPU,C1106A,5C replacement only; jump multi-code group,decode derived; original unknown,GameHacking 9AF1-7460
+SNES,USA candidate,Game Genie decoded CPU,C1106B,C8 replacement only; jump multi-code group,decode derived; original unknown,GameHacking A6F1-74A0
+SNES,USA candidate,Game Genie decoded CPU,C1106C,0D replacement only; jump multi-code group,decode derived; original unknown,GameHacking D2F1-77D0
+SNES,USA candidate,Game Genie decoded CPU,C1106D,C1 replacement only; jump multi-code group,decode derived; original unknown,GameHacking AFF1-7700
+SNES,USA candidate,Game Genie decoded CPU,C11063,0C replacement only; midair jump group only,decode derived; original unknown,GameHacking DAF1-7DA0
+Genesis,USA,WRAM,FF1A7B,trash item type cheat; object owner unknown,trace required,GameHacking 14839
+SNES,USA,WRAM,7E021B,plunger collection modifier; adjacent 021A not necessarily same field,trace required,GameHacking 42376
+SNES,USA,WRAM,7E021E,score candidate byte 1,trace required,GameHacking 42376
+SNES,USA,WRAM,7E021F,score candidate byte 2,trace required,GameHacking 42376
+SNES,USA,WRAM,7E0220,score candidate byte 3,trace required,GameHacking 42376
+SNES,USA,WRAM,7E022D,01 title-skip state lead,trace required,GameHacking 42376
+Genesis,USA,WRAM,FF0230,warp new-game helper clears word; exact semantic unknown,source label not runtime verified,BoogermanRecomp
+Genesis,USA,WRAM,FF0234,warp new-game helper clears byte; exact semantic unknown,source label not runtime verified,BoogermanRecomp
+Genesis,USA,WRAM,FF0236,warp new-game helper clears word; exact semantic unknown,source label not runtime verified,BoogermanRecomp
+Genesis,USA,WRAM,FF0238,warp new-game helper clears word; exact semantic unknown,source label not runtime verified,BoogermanRecomp
+Genesis,USA,WRAM,FF0242,warp new-game helper clears word; exact semantic unknown,source label not runtime verified,BoogermanRecomp
+Genesis,USA,WRAM,FF0258,warp new-game helper clears word; exact semantic unknown,source label not runtime verified,BoogermanRecomp
+Genesis,USA,WRAM,FF0270,warp new-game helper clears word; exact semantic unknown,source label not runtime verified,BoogermanRecomp
+Genesis,USA,WRAM,FF0200,initial SSP,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,00076E,level loop,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,000786,frame wait,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,0007C2,frame wait,source label not runtime verified,BoogermanRecomp
+Genesis,USA,ROM,098D24,VBlank sound-driver call,source label not runtime verified,BoogermanRecomp
+Genesis,USA,Z80 RAM,0FAC,Z80 mailbox in Z80 space,source label not runtime verified,BoogermanRecomp
+Genesis,Europe,WRAM,FF0288,frame counter,EU only; confirm independently,boogerman-rom-tools
+Genesis,Europe,WRAM,FF0502,controller state,EU only; confirm independently,boogerman-rom-tools
+Genesis,Europe,WRAM,FF050C,controller state,EU only; confirm independently,boogerman-rom-tools
+Genesis,Europe,WRAM,FF0516,VBlank mode queue,EU only; confirm independently,boogerman-rom-tools
+Genesis,Europe,WRAM,FF051A,Z80 mailbox pointer,EU only; confirm independently,boogerman-rom-tools
+Genesis,Europe,WRAM,FF0A50,resource 0 destination,EU only; confirm independently,boogerman-rom-tools

@@ -1,0 +1,27 @@
+platform,candidate,evidence_status,baseline_trace,candidate_trace,measured_benefit,negative_control,decision,risk,review
+Genesis,R five HP initial capacity,PARTIAL,Verified native initializer and bonus carry,Exact R and Main scoped traces,4 ordinary HP and fifth earned by native pickup,Genesis USA campaign and regional entry controls,KEEP_CANDIDATE,Full Europe campaign outstanding,Audit records exact builds
+Genesis,Cape full restore vs +2,PARTIAL,Exact R 8DA83870 and 794D0055,Private +2 7ED92CEB and BBEDE00B,Handler from 1 HP gives 4 vs 3 and flags match,USA campaign and partial PAL trace sample-identical,KEEP_FULL_RECOVERY,Rare critical pickup not exercised in route,Independent 68000 fixture and Gens playback
+Genesis,Deodor Ant HP,PARTIAL,Native 16 HP initializer,Native USA campaign and PAL ordinary-shot trace,USA route deals 3 per accepted hit and PAL shot deals 1,Current R retains native boss data,KEEP_NATIVE,Matched mixed-attack and collision series outstanding,Audit records measured HP and damage
+Genesis,Deodor Ant emergence contact,UNRUN,,,,,PENDING,,
+Genesis,Deodor Ant ammo drain,PARTIAL,Exact R live depletion and CPU trace,Private lethal-contact controls 0ABD26F7 and 97A5A656,Gas retained on nonlethal and rejected contacts with native lethal clear preserved,R-only can hit once with both ammo counters at zero,REVIEW_RETENTION,Full mixed-attack comparison outstanding,USA Main campaign trace identical for one recorded route
+Genesis,Hickboy HP/contact,UNRUN,,,,,PENDING,,
+Genesis,Revolta HP/contact,UNRUN,,,,,PENDING,,
+Genesis,Flyboy HP/contact,UNRUN,,,,,PENDING,,
+Genesis,Boogermeister HP/contact,UNRUN,,,,,PENDING,,
+Genesis,Retain pre-checkpoint plungers without duplication,UNRUN,,,,,PENDING,,
+Genesis,Powerup loss vs original,UNRUN,,,,,PENDING,,
+Genesis,Camera lookahead only if demonstrated,UNRUN,,,,,PENDING,,
+Genesis,Enemy collision documented cases,UNRUN,,,,,PENDING,,
+SNES,R five HP initial capacity,PARTIAL,Verified native initializer and bonus carry,Exact R and Main scoped traces,4 ordinary HP and fifth earned by native pickup,Both regions passed Mesen entry and assisted pickup tests,KEEP_CANDIDATE,Full campaigns outstanding,Audit records exact builds
+SNES,Cape full restore vs +2,PARTIAL,Exact R on both revisions,Private +2 9FC52962 and 514B3C1D,World pickup from 1 HP gives 4 vs 3,Mesen used the same native actor and controlled contact,KEEP_FULL_RECOVERY,No complete matched campaign route yet,Assisted fixture clearly identified
+SNES,Deodor Ant HP,PARTIAL,Native 16 HP initializer,Exact Main Mesen password route,Ordinary USA shot reduces HP from 16 to 15,Both regions preserve stock initializer,KEEP_NATIVE,Matched mixed-attack and collision series outstanding,Audit records measured HP and damage
+SNES,Deodor Ant emergence contact,UNRUN,,,,,PENDING,,
+SNES,Deodor Ant ammo drain,PARTIAL,Exact Main Mesen contact trace at C1:F97B,Private lethal-contact controls 5D722B05 and 93FC3E7A,USA nonlethal hit retained mucus and Europe lethal hit cleared it,Matched native damage outcomes in both regions,REVIEW_RETENTION,Centered HUD candidate needs a separate helper range,Full-fight balance comparison outstanding
+SNES,Hickboy HP/contact,UNRUN,,,,,PENDING,,
+SNES,Revolta HP/contact,UNRUN,,,,,PENDING,,
+SNES,Flyboy HP/contact,UNRUN,,,,,PENDING,,
+SNES,Boogermeister HP/contact,UNRUN,,,,,PENDING,,
+SNES,Retain pre-checkpoint plungers without duplication,UNRUN,,,,,PENDING,,
+SNES,Powerup loss vs original,UNRUN,,,,,PENDING,,
+SNES,Camera lookahead only if demonstrated,UNRUN,,,,,PENDING,,
+SNES,Enemy collision documented cases,UNRUN,,,,,PENDING,,

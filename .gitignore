@@ -1,0 +1,17 @@
+private/
+__pycache__/
+*.sfc
+*.smc
+*.bin
+*.gen
+*.mdrom
+*.rom
+*.sav
+*.srm
+*.state
+*.gs?
+*.gmv
+*.bk2
+*.smv
+*.zip
+*.7z

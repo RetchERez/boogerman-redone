@@ -1,0 +1,51 @@
+platform,stage,recomp_candidate_level_id,published_password,source,status,note
+Genesis,Flatulent Swamps 1,16,8956,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Flatulent Swamps 1,,SC ASM PC,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Flatulent Swamps 2,17,9568,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Flatulent Swamps 2,,ASM PC MG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Flatulent Swamps 3,18,1015,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Flatulent Swamps 3,,NG BM NG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Flatulent Swamps 4,19,7859,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Flatulent Swamps 4,,FG SC PC,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Hickboy,6,Fart Ghost / Nose Goblin / Fart Ghost / Pus Creature,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Hickboy,,FG NG FG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,The Pits 1,27,5870,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,The Pits 1,,PC SC FG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,The Pits 2,28,2160,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,The Pits 2,,OG NG MG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,The Pits 3,29,0185,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,The Pits 3,,BM NG SC,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,The Pits 4,30,9018,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,The Pits 4,,ASM BM NG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Revolta,7,3617,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Revolta,,TR MG NG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Boogerville 1,11,8790,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Boogerville 1,,SC FG ASM,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Boogerville 2,12,3298,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Boogerville 2,,TR OG ASM,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Boogerville 3,13,2601,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Boogerville 3,,OG MG BM,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Boogerville 4,14,9085,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Boogerville 4,,ASM BM SC,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Native destination title resolved the published generic Creature as Scab Creature
+Genesis,Flyboy,9,0568,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Flyboy,,BM PC MG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Mucous Mountains 1,21,1873,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Mucous Mountains 1,,NG SC FG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Nasal Caverns 1,24,1528,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Nasal Caverns 1,,NG PC OG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Mucous Mountains 2,22,1836,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Mucous Mountains 2,,NG SC TR,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Nasal Caverns 2,25,8012,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds; clears duplicated Caverns 1 source label
+SNES,Nasal Caverns 2,,SC BM NG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Deodor Ant,8,7836,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Deodor Ant,,FG SC TR,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Pus Palace 1,32,5075,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Pus Palace 1,,PC BM FG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Pus Palace 2,33,0638,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Pus Palace 2,,BM MG TR,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Pus Palace 3,34,8253,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Pus Palace 3,,SC OG PC,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Pus Palace 4,35,6025,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Pus Palace 4,,MG BM OG,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
+Genesis,Boogermeister,10,5906,GameFAQs Genesis numeric or named boss list,DEV_ENTRY_VERIFIED,Matching destination ID and 2 entry HP in both Genesis Healthbar Only development builds
+SNES,Boogermeister,,PC ASM BM,GameFAQs SNES / Neoseeker stage list,DEV_ENTRY_VERIFIED,Destination title observed in the SNES USA Healthbar Only development build
