@@ -4,9 +4,9 @@ By RetchERezzed
 
 ## Release layout
 
-Boogerman: Redone uses one repository for Genesis USA, Genesis Europe, SNES USA and SNES Europe. The planned v1.0 release has two BPS archives, one per console. Each archive has named USA and Europe folders. Each folder contains Redone Main, Health Bar Only, and the matching Default Health Cape options.
+Boogerman: Redone uses one repository for Genesis USA, Genesis Europe, SNES USA and SNES Europe. Redone v1.0 Main adds the heart HUD and replaces the health pickup art with hearts. It uses the original gameplay balance. Default Health Cape is an optional visual change. The planned release has one BPS archive per console with named USA and Europe folders.
 
-The development builds are in QA. The release needs complete campaigns, route and rebalance checks, and verification of the exact shipping hashes. The repository remains private during this work. The final release will include original patch source, installation instructions, target hashes and QA results.
+The development builds are in QA. Release checks cover the exact HUD-only builds and supported routes. Rebalance research is reserved for a later version. The repository remains private during this work. The release will include original patch source, installation instructions, target hashes and QA results.
 
 Apply one clean-base BPS to the matching headerless cartridge dump. Apply an add-on only to the named source build. A clean-base patch and an add-on have different expected source hashes.
 
@@ -37,7 +37,9 @@ Python 3.10 or newer runs the guard tests. Pillow is optional for libretro scree
 - SNES requires Asar. Run `python Boogerman_v1_Project/tools/assemble_snes_h.py BASE ASAR NEW_PRIVATE_DIRECTORY`. The script verifies the base and edits, builds 2 bpp font tiles from original glyph source, and checks the exact changed ranges.
 - Add `--platform snes-europe` for the European base. The centered heart candidate uses `--cape-option --capacity-probe --labeled-meter --warm-status --heart-pickup --queued-heart-trial --stage-art-dma`. Review `AUDIT.md` for candidate hashes and timing results before selecting a build. Compare controller replays with `python Boogerman_v1_Project/tools/compare_traces.py BASELINE.csv CANDIDATE.csv --snes-route`.
 - Genesis requires GNU binutils for m68k. Assemble `genesis_healthbar.s` with `-m68000`, then link with `--entry=DrawHealthbar -Ttext=0x2f1000 --oformat=binary`. Run `python Boogerman_v1_Project/tools/assemble_genesis_h.py TARGET BASE ASSEMBLED_CODE NEW_PRIVATE_ROM`. TARGET is `genesis` for USA or `genesis-europe` for Europe.
-- For the paired-sprite experiment, run `sh work/build_genesis_code.sh usa` or `sh work/build_genesis_code.sh europe` from the workspace root with the local m68k tools in `work/private/m68k-tools`. Pass `--labeled-meter --boot-sat` to the guarded Genesis assembler and supply the assembled regional code. `AUDIT.md` lists the private candidate hashes and campaign results.
+- From the workspace root, build the Genesis USA heart candidate with `sh work/build_genesis_code.sh usa heart` and Europe with `sh work/build_genesis_code.sh europe heart-split`. The scripts use local m68k tools in `work/private/m68k-tools`. Pass `--labeled-meter --boot-sat --heart-pickup` to the guarded Genesis assembler, adding `--split-boot-art` for Europe. `AUDIT.md` lists the private candidate hashes and campaign results.
 - `make_h_development_bps.py` accepts a reviewed private candidate and creates an exact-source development patch. Use the same revision selected for the used candidate. `--review`, `--trace`, and `--qa` record the verification before running the guarded builder. Gameplay and release approval are separate from BPS integrity.
 
-The builder emits a patch only when its selected modules have verified edits. Release mode requires the complete H/V/R set. The source checkpoint contains no emulator binaries, cartridge images, save data, game captures, or patch files.
+The builder emits a patch only when its selected modules have verified edits. The v1.0 `--hud-release` profile requires the complete H/V set and checks both installations of the optional cape. The original all-family build still requires H/V/R. The source checkpoint contains no emulator binaries, cartridge images, save data, game captures, or patch files.
+
+With the verified HUD manifests and final QA report, `python package_hud_release.py PRIVATE_ROM_DIRECTORY QA.md NEW_OUTPUT_DIRECTORY` builds both console archives from the exact bases. The archive contents are BPS patches, installation instructions, hashes, and QA results.

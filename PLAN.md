@@ -6,21 +6,18 @@ See the [design and evidence audit](Boogerman_Redone_v1.0_Audit.md) for the play
 
 ## Patch lineup
 
-Pick **Redone** for the full experience or **Health Bar Only** for original gameplay. Add **Default Health Cape** if you want the original health-based cape colors. Redone and Health Bar Only normally use a fixed red cape with the original temporary hit flash. The target cartridges are Genesis USA, Genesis Europe, SNES USA and SNES Europe.
+**Redone Main** is the Health Bar Only build for v1.0. It includes the heart HUD and heart pickup art with original gameplay balance. **Default Health Cape** restores the original health-based cape colors. Redone Main uses a fixed red cape with the original temporary hit flash. The target cartridges are Genesis USA, Genesis Europe, SNES USA and SNES Europe.
 
 The top-center display uses red hearts for remaining normal HP and a gold heart with a sparkle for the earned bonus hit. Spent slots are transparent. Original heart artwork replaces the cape health pickup and matches its visible dimensions within the native sprite slot. The pickup still uses the original collision and health award.
 
 | Clean-base BPS | Health bar | Health-reactive cape colors | Gameplay |
 | --- | --- | --- | --- |
-| Redone Main | Yes | Off | Rebalanced |
-| Healthbar Only | Yes | Off | Original |
-| Health Bar Only + Default Health Cape | Yes | On | Original |
-| Gameplay Rebalanced | No | Original palette behavior mapped to the new health scale | Rebalanced |
-| Redone Main + Default Health Cape | Yes | On | Rebalanced |
+| Redone Main | Yes | Off | Original |
+| Redone Main with Default Health Cape | Yes | On | Original |
 
-Keep Redone and Health Bar Only easy to find for each revision. Put the variants and exact-source upgrades in `Extras`. The two Default Health Cape add-ons target Redone or Health Bar Only respectively. Apply just one clean-base BPS per clean ROM.
+The optional cape is available as a standalone clean-base patch and an exact-source add-on for Redone Main. Apply one clean-base BPS per clean ROM.
 
-## Balancing decisions for v1.0
+## Deferred rebalance
 
 Keep vanilla hit invulnerability in the first five-HP candidate. The initial runs observed 2 → 1 damage followed by an invulnerability counter on all three targets. They did not measure the earliest accepted re-hit under sustained contact. A longer global timer could obscure a collision problem and alter ordinary hazards across the campaign.
 
@@ -37,8 +34,8 @@ Keep vanilla hit invulnerability in the first five-HP candidate. The initial run
 | CP02 | Trace all health writers and readers, damage priority, hazards, capes, death, normal and special transitions. Locate HUD visibility, graphics upload schedule, and final cape-color selection. | Runtime watchpoints plus independent disassembly, ownership for code/data/VDP/PPU resources, diagnostic overlay. Keep stage resets, sewers, bosses, and returns separate. |
 | CP03 | Implement H first as a guarded development build. Add the heart meter and pickup art, standard cape presentation, and a read-only interface for logical HP and capacity. | Clean vs H deterministic gameplay parity, native status and pause behavior, no stale drawing, no audio or rendering-budget regression. Confirm temporary hit flash. |
 | CP04 | Add optional V at a verified presentation path. Preserve gameplay, animation timing, fades, and invulnerability cues. | H vs HV deterministic parity and verified cape-only visual differences across regions, stages, and player states. |
-| CP05 | Build R alone with the five-HP-only baseline. Compare healing policies and evaluate measured changes one at a time. | Complete health-state transitions, boss and attack measurements, a documented decision for every proposed edit, and tests for combined same-frame events. |
-| CP06 | Compose all clean and add-on routes with disjoint edits and the checksum finalizer. Keep H and V read-only with respect to gameplay. Reserve a versioned descriptor for R only if tracing proves one is needed. | Internal and independent Floating IPS BPS round-trips, wrong-source rejection, and identical target SHA-256 for both install orders. For Genesis Password SRAM, inspect the third-party patch footprint after locating Redone ownership, then use an actual diff and runtime saves, resets, loads, and power cycles. |
+| CP05 | Defer the five-HP and boss changes to a later version. | The v1.0 builds contain only verified H and optional V edits. |
+| CP06 | Compose the three H/V clean and add-on routes with disjoint edits and the checksum finalizer. Keep H and V read-only with respect to gameplay. | Internal and independent Floating IPS BPS round-trips, wrong-source rejection, and identical target SHA-256 for the two installations of Default Health Cape. |
 | CP07 | Fully play through each supported state and revision. Exercise world-start recovery, pause/quit/password, all campaign and secret routes, 30-plunger bonus, sewer repeats, camera inputs, and both credits paths where present. | Two independent emulators per console where feasible, with full-campaign results and selected cross-core reproductions. Independently test the alleged SNES warm-new-game HUD leak, sewer duplication, and interactive credits. Hardware is recorded separately if available. |
 | CP08 | Produce a Genesis ZIP and an SNES ZIP, each with separate USA and Europe folders. Include BPS patches, original patch source, README credited to RetchERezzed, exact CRC32/SHA-256, and QA evidence. | All mandatory tests passed on the shipping hashes. Verify the archive contents contain only patches, original source, and documentation. |
 

@@ -104,7 +104,7 @@ if __name__ == '__main__':
     art.add_argument('--heart-meter', action='store_true')
     art.add_argument('--score-hearts', action='store_true', help='Check heart cells in the native score transfer')
     parser.add_argument('--workers', type=int, choices=range(1, 5), default=4)
-    parser.add_argument('--tag', choices=('boot-sat-h', 'boot-sat-hr'))
+    parser.add_argument('--tag', choices=('boot-sat-h', 'boot-sat-hr', 'hud-v1-cape'))
     args = parser.parse_args()
     if args.meter_output and (args.region not in ('SNES', 'SNES-Europe') or not args.candidate):
         parser.error('--meter-output requires a labeled SNES candidate')

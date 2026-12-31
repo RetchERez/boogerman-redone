@@ -2,6 +2,8 @@
 
 By RetchERezzed
 
+The current release scope is the HUD-only v1.0 edition described at the end of this audit. Earlier gameplay and rebalance trials remain as development history.
+
 ## Decisions
 
 | Area | Decision and evidence |
@@ -45,9 +47,9 @@ No gameplay values were changed in the three playable Healthbar Only patches. No
 ## Labeled cape meter and pickup policy checkpoint
 
 - **Presentation.** Replaced the subtle unlabeled pips with top-center `HP` and original cape silhouettes on all three revisions. The filled versus outlined shape conveys lost health and the sparkle marks the bonus cape, including in grayscale. The native ammo and bottom status positions are untouched. The SNES top-row canary confirmed the BG3 layer was visible in the gap. The production-shaped development fixture uses six BG3 cells in the gap and keeps the existing nine-tile graphics budget. Mesen confirmed the meter clears during gameplay when Status is off and returns when enabled. Snes9x matched all 2,200 sampled gameplay frames. The screen captures and private cartridge images stay out of the packages.
-- **Genesis graphics ownership.** The first candidate VRAM region at `B500` was blank in the first stage but the final boss wrote into it in both regions. A broader native observer found that the sampled password entries used patterns through `5BD` in this part of VRAM. The revised glyphs live at `5E0–5E4` and load with the verified common HUD graphics routine, with region-specific original-byte guards at `005784` and `00578C`. All 50 Genesis password destinations showed the correct meter sprites and matching original pattern hashes in VRAM. The new 2,200-frame replays have three sampled differences on USA BlastEm and one on Europe Genesis Plus GX. Follow-up and campaign stress remain required. Blank entry data alone does not prove allocation across the entire campaign.
+- **Genesis graphics ownership.** The first candidate VRAM region at `B500` was blank in the first stage but the final boss wrote into it in both regions. A broader native observer found that the sampled password entries used patterns through `5BD` in this part of VRAM. The revised glyphs live at `5E0ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“5E4` and load with the verified common HUD graphics routine, with region-specific original-byte guards at `005784` and `00578C`. All 50 Genesis password destinations showed the correct meter sprites and matching original pattern hashes in VRAM. The new 2,200-frame replays have three sampled differences on USA BlastEm and one on Europe Genesis Plus GX. Follow-up and campaign stress remain required. Blank entry data alone does not prove allocation across the entire campaign.
 - **SNES entry coverage.** All 25 destinations showed the correct native VRAM cells and entry HP in the revised cape build. The earlier clean-versus-H top-center rectangular prototype matched the controlled Deodor Ant route in Mesen. See the Health Bar Only QA report for the cape variant and exact BPS identities.
-- **Recovery policy fixtures.** On Genesis USA and Europe, controlled 68000 execution of the exact pickup routine confirmed that the private full-heal patch restores 1, 2, or 3 HP to 4, gives 5 from 4, and caps an already-full bonus at 5. Mesen executed the exact SNES recovery helper under a controlled stack and RAM fixture. Full heal returned the same transitions and preserved the original bonus and palette flags. The separate SNES capped +2 trial differed only at 1 HP, where it returned 3 instead of 4. At 2–5 HP both policies gave the same results. The first +2 assembly failed because its local labels lacked a parent. The corrected helper fit the exact original range and all five CPU trials passed. These are assisted native-handler trials, separate from world pickups and gameplay balance. The fixture records do not justify changing the stock full-heal behavior by themselves.
+- **Recovery policy fixtures.** On Genesis USA and Europe, controlled 68000 execution of the exact pickup routine confirmed that the private full-heal patch restores 1, 2, or 3 HP to 4, gives 5 from 4, and caps an already-full bonus at 5. Mesen executed the exact SNES recovery helper under a controlled stack and RAM fixture. Full heal returned the same transitions and preserved the original bonus and palette flags. The separate SNES capped +2 trial differed only at 1 HP, where it returned 3 instead of 4. At 2ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“5 HP both policies gave the same results. The first +2 assembly failed because its local labels lacked a parent. The corrected helper fit the exact original range and all five CPU trials passed. These are assisted native-handler trials, separate from world pickups and gameplay balance. The fixture records do not justify changing the stock full-heal behavior by themselves.
 - **Updated private composition.** The labeled cape renderer, the optional palette, and the full-heal proposal occupied disjoint guarded ranges. All 33 BPS routes independently applied to the expected private targets. This is build validation for the current prototypes. Full route, recovery, credits, compatibility and campaign tests remain open before final release.
 
 ## Genesis USA from-power-on campaign checkpoint
@@ -201,3 +203,36 @@ Full native PAL Genesis and both SNES campaigns, remaining secret and repeated s
 - The Genesis USA emergence Main matched the existing Main across all 77,500 rows of the input-only campaign replay through the ending. An analysis of the stock, five-HP-only, Main and lethal-ammo trial logs found identical boss opening frames and first-zero frames for all five bosses. The recorded route took no player damage during those measured boss intervals. This checks progression and timing on that route, while the contact trials supply separate damage evidence.
 - Both exact SNES emergence Main builds matched their preceding Main controls across 10,500 controller-only samples outside Deodor Ant's room. All 44 experimental patch routes reproduced their expected images in Floating IPS and rejected wrong sources. Their manifests remain development-only.
 - The emergence and retention builds remain private trials. No unassisted complete fight on both SNES regions, full Genesis Europe or SNES campaign finish, or balance sign-off is claimed here.
+
+## v1.0 HUD-only scope
+
+Redone Main now uses the Health Bar Only build. The HUD and pickup sprites use hearts, while capacity, recovery, damage, and encounters use the original behavior. Default Health Cape remains optional. The five-HP, emergence, and ammo-retention builds are separate research for a later version.
+
+| Cartridge | v1.0 Main CRC32 | Main with Default Health Cape CRC32 |
+| --- | --- | --- |
+| Genesis USA | `C31B3690` | `DA6A8B8F` |
+| Genesis Europe | `36EC9047` | `AAB5419F` |
+| SNES USA | `97724F24` | `1AB89E7F` |
+| SNES Europe | `E7D7584D` | `6A1D8916` |
+
+- Floating IPS reproduced all twelve exact-source H/V candidate routes and rejected wrong sources. The optional cape add-on and the standalone cape edition yield identical target hashes on every cartridge revision.
+- The new HUD release profile requires verified H and V manifests. The existing H/V/R build retains its original guard. The two-console packager stopped before emitting either archive when run against pending manifests.
+- The exact Genesis USA Main and Default Health Cape builds completed the same 77,500-frame controller recording and reached the ending at frame 73,617. Against the clean capture each recorded one differing raw health sample during a stage load and one differing boss-slot sample. The gameplay update counter differed on 20 Main samples and 18 cape samples. The level, tries, recovery, ammunition, and plunger samples matched throughout.
+- Main passed all 100 password entry tests across the four revisions. The 50 Genesis tests checked the destination and starting HP. The 50 SNES tests checked the two-heart HUD after entry.
+- The optional Default Health Cape build also passed the 100 password entry tests across the four revisions.
+- Separate controller-only routes from cold boot reached Flatulent Swamps 2 on both SNES regions. Clean, Main, and Main with Default Health Cape matched on each region across 3,600 recorded frames for position, stage, health, lives and plungers.
+- All 18 tooling tests passed, including the two-manifest HUD gate, the original three-manifest gate, and the optional cape route set. Both console archives passed a synthetic packaging test. No release archives were emitted from the pending manifests.
+
+### Genesis Europe graphics timing fix
+
+- The clean adaptive controller capture reproduced byte for byte when replayed as frozen video-frame inputs. Both earlier HUD candidates (Main `DC45FC85` and Default Health Cape `A4F90E41`) used one extra gas unit beginning at frame 7,206. Restoring both HUD render hooks retained the discrepancy. Restoring the boot loader hook alone removed it. Restoring the pickup actor alone retained it.
+- The revised boot loader writes the 19 heart tiles during the existing display initialization clear. It replaces 152 zero longwords at the owned VRAM range `$BC00-$BE5F`, preserves the final VDP write address and performs the original clear outside that range. The guarded European assembler reproduced the exact measured Main build.
+- Compared on the same frozen input stream in Gens 11b, the revised Main and Default Health Cape captures both matched the clean CSV byte for byte across 18,500 frames. The recorded fields included level, health, tries, recovery, ammunition, plungers, update counter and the sampled boss slot. The route ends before a campaign finish.
+- Both revised Genesis Europe builds passed all 25 native password destinations and entered with the original 2 HP. All twelve revised candidate BPS routes passed in Floating IPS and the project patcher, including region, source, header and corruption rejection.
+
+
+- Genesis Plus GX also returned all 608 expected VRAM bytes for the ten HUD tiles and nine pickup tiles at each of the 50 revised Genesis Europe password entries. The comparison read emulated VRAM without changing emulator state.
+
+### SNES longer controller replay
+
+- Applying the older rebalance route to the original health rules did not produce a usable campaign recording. Clean, Main and Default Health Cape on SNES Europe matched byte for byte across all 17,447 controller samples after boot, but all three lost their remaining lives in Swamps 1. This is a matched negative test, with the independently recorded Swamps 2 entry still the completed progression milestone.

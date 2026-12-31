@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 PROJECT = Path(__file__).resolve().parent / 'Boogerman_v1_Project'
 sys.path.insert(0, str(PROJECT / 'tools'))
-from build_patches import ROUTES, GuardError, bps_apply, hashes, verify_identity
+from build_patches import HUD_ROUTES, ROUTES, GuardError, bps_apply, hashes, verify_identity
 
 
 REVISIONS = {
@@ -66,10 +66,13 @@ def main():
     parser.add_argument('candidate', type=Path)
     parser.add_argument('flips', type=Path)
     parser.add_argument('matrix', type=Path)
+    parser.add_argument('--hud-release', action='store_true',
+                        help='Verify only the three routes in the HUD-only release')
     args = parser.parse_args()
     for platform, (_, extension, _) in REVISIONS.items():
         verify_identity((args.candidate / platform / f'clean{extension}').read_bytes(), platform)
-    tasks = [(platform, source, target) for platform in REVISIONS for source, target, _ in ROUTES]
+    routes = HUD_ROUTES if args.hud_release else ROUTES
+    tasks = [(platform, source, target) for platform in REVISIONS for source, target, _ in routes]
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows = list(pool.map(lambda task: check(args.candidate, args.flips, *task), tasks))
     with args.matrix.open('w', newline='', encoding='utf-8') as stream:

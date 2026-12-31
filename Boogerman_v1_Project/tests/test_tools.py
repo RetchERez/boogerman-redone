@@ -1,8 +1,10 @@
 import copy
+import json
 import pathlib
 import struct
 import sys
 import unittest
+from unittest.mock import patch
 import zlib
 
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/"tools"))
@@ -124,6 +126,36 @@ class Tests(unittest.TestCase):
             self.assertRaises(b.GuardError,b.checked_edits,base,platform,mans[:1],required=("H","R"))
             # Full release must still reject an incomplete module set.
             self.assertRaises(b.GuardError,b.checked_edits,base,platform,mans[:1])
+
+    def test_hud_release_requires_both_hud_manifests(self):
+        base = bytes(b.SIZE)
+        identity = b.hashes(base)
+        with tempfile.TemporaryDirectory() as temp, patch.dict(
+            b.BASES, {"snes": {key: identity[key] for key in ("crc32", "sha1")}}
+        ):
+            root = pathlib.Path(temp)
+            rom = root / "clean.sfc"
+            rom.write_bytes(base)
+            health, cape, _ = fake_manifests("snes")
+            (root / "H.json").write_text(json.dumps(health))
+            out = root / "release"
+            with self.assertRaises(FileNotFoundError):
+                b.make_hud_release(rom, "snes", root, out)
+            self.assertFalse(out.exists())
+            (root / "V.json").write_text(json.dumps({**cape, "status": "pending_rom_trace"}))
+            with self.assertRaisesRegex(b.GuardError, "V: pending"):
+                b.make_hud_release(rom, "snes", root, out)
+            self.assertFalse(out.exists())
+            (root / "V.json").write_text(json.dumps(cape))
+            with self.assertRaises(FileNotFoundError):
+                b.make_release(rom, "snes", root, out)
+            report = b.make_hud_release(rom, "snes", root, out)
+            self.assertEqual(report["modules"], ["H", "V"])
+            self.assertEqual(set(report["states"]), {"clean", "H", "HV"})
+            self.assertEqual({(p["from"], p["to"]) for p in report["patches"]},
+                             {("clean", "H"), ("clean", "HV"), ("H", "HV")})
+            self.assertEqual(len(list(out.glob("*.bps"))), 3)
+
     def test_bps_inspection(self):
         src=b"0123456789"; dst=b"012xx56789"
         patch=b.bps_make(src,dst)

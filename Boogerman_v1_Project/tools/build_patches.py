@@ -32,6 +32,13 @@ ROUTES += [("H","HR","Rebalanced_Addon_for_Healthbar_Only"),
            ("R","HVR","Healthbar_and_Default_Health_Cape_Addon_for_Rebalanced"),
            ("H","HV","Default_Health_Cape_for_Healthbar_Only"),
            ("HR","HVR","Default_Health_Cape_for_Main")]
+HUD_MODULES = ("H", "V")
+HUD_STATES = {state: STATES[state] for state in ("clean", "H", "HV")}
+HUD_ROUTES = (
+    ("clean", "H", "Main"),
+    ("clean", "HV", "Main_with_Default_Health_Cape"),
+    ("H", "HV", "Default_Health_Cape_for_Main"),
+)
 
 class GuardError(ValueError):
     pass
@@ -236,27 +243,38 @@ def make_development(rom, platform, manifolder, out, state):
     return report
 
 def make_release(rom, platform, manifolder, out):
+    return _build_release(rom, platform, manifolder, out, MODULES, STATES, ROUTES)
+
+
+def make_hud_release(rom, platform, manifolder, out):
+    """Build the complete HUD release and its optional cape variants."""
+    return _build_release(rom, platform, manifolder, out, HUD_MODULES, HUD_STATES, HUD_ROUTES)
+
+
+def _build_release(rom, platform, manifolder, out, modules, states, routes):
     base=rom.read_bytes()
     h=verify_identity(base,platform)
     if out.exists(): raise GuardError("Output exists; use a fresh directory")
-    m=load_manifests(manifolder,platform)
-    changes=checked_edits(base,platform,m)
-    targets={k:compose(base,platform,changes,v) for k,v in STATES.items()}
+    m=load_manifests(manifolder,platform,modules)
+    changes=checked_edits(base,platform,m,required=modules)
+    targets={k:compose(base,platform,changes,v) for k,v in states.items()}
     report={"platform":platform,"base":h,"base_header":header_status(base,platform),
+            "modules": list(modules),
             "warning":"Build integrity only; gameplay and independent patcher QA still required",
             "states":{k:{"hashes":hashes(v),"header":header_status(v,platform)} for k,v in targets.items()},
             "ranges":[{"module":k,"offset":f"0x{p:06X}","length":len(a),"trace_id":r["trace_id"],
                        "qa_id":r["qa_id"],"purpose":r["purpose"]}
                       for k,rs in changes.items() for p,a,b,r in rs],"patches":[]}
-    # Verify all composition orders directly, independent of checksum differences.
-    for pair in (("H","R"),("R","H"),("H","V","R"),("R","H","V")):
-        expected=targets["HVR" if "V" in pair else "HR"]
-        if compose(base,platform,changes,pair)!=expected:
-            raise GuardError("Composition not equivalent")
+    if "R" in modules:
+        # Verify the original cross-family composition orders.
+        for pair in (("H","R"),("R","H"),("H","V","R"),("R","H","V")):
+            expected=targets["HVR" if "V" in pair else "HR"]
+            if compose(base,platform,changes,pair)!=expected:
+                raise GuardError("Composition not equivalent")
     out.parent.mkdir(parents=True,exist_ok=True)
     stage=pathlib.Path(tempfile.mkdtemp(prefix=".boogerman-build-",dir=out.parent))
     try:
-        for frm,to,label in ROUTES:
+        for frm,to,label in routes:
             name=f"Boogerman_Redone_{platform}_{label}_v1.0.bps"
             patch=bps_make(targets[frm],targets[to],f"Boogerman Redone {platform} v1.0 {frm} to {to}".encode())
             if bps_apply(targets[frm],patch)!=targets[to]: raise GuardError("Roundtrip failed")
@@ -265,6 +283,12 @@ def make_release(rom, platform, manifolder, out):
                                       "source_crc":hashes(targets[frm])["crc32"],
                                       "target_crc":hashes(targets[to])["crc32"]})
         (stage/"build_report.json").write_text(json.dumps(report,indent=2)+"\n")
+        if modules == HUD_MODULES:
+            payloads = {(p["from"], p["to"]): (stage / p["file"]).read_bytes()
+                        for p in report["patches"]}
+            patched = bps_apply(base, payloads["clean", "H"])
+            if bps_apply(patched, payloads["H", "HV"]) != bps_apply(base, payloads["clean", "HV"]):
+                raise GuardError("Default Health Cape routes produce different images")
         # A directory collision is guarded; never overwrite existing output.
         if out.exists(): raise GuardError("Output appeared during build")
         stage.rename(out)
@@ -279,6 +303,8 @@ def main():
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--verify-only",action="store_true")
     mode.add_argument("--dev-state",choices=NAMES,help="Build a guarded, labeled development-only patch")
+    mode.add_argument("--hud-release", action="store_true",
+                      help="Build the complete HUD-only release with the optional Default Health Cape")
     parser.add_argument("--manifests",type=pathlib.Path)
     parser.add_argument("--out",type=pathlib.Path)
     args=parser.parse_args()
@@ -294,7 +320,8 @@ def main():
                 report=make_development(args.rom,args.platform,d,args.out,args.dev_state)
                 print(json.dumps({"platform":report["platform"],"state":report["state"],"status":report["status"],"out":str(args.out)}))
             else:
-                report=make_release(args.rom,args.platform,d,args.out)
+                build = make_hud_release if args.hud_release else make_release
+                report=build(args.rom,args.platform,d,args.out)
                 print(json.dumps({"platform":report["platform"],"patches":len(report["patches"]),"out":str(args.out)}))
     except (GuardError,OSError,ValueError,KeyError,TypeError) as e:
         parser.exit(2,f"BLOCKED: {e}\n")

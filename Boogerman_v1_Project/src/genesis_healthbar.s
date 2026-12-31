@@ -345,6 +345,40 @@ LabeledExtended:
     .org 0x200
 LoadLabeledMeter:
     .ifdef EnableMeterBootProbe
+    .ifdef EnableSplitBootArt
+    /* Write art in place of the native blank VRAM span $BC00-$BE5F.
+       The 19 tiles replace 152 clear longwords and advance the same VDP
+       auto-increment stream, leaving the native clear's final pointer. */
+    .if !use_grouped_sat_upload
+    .error "Split boot art requires the grouped meter"
+    .endif
+    .ifndef EnableHeartPickup
+    .error "Split boot art requires the heart pickup"
+    .endif
+    move.w #0x2eff, %d1
+.clear_before_art:
+    move.l %d0, (%a0)
+    dbra %d1, .clear_before_art
+    movem.l %d0-%d1/%a1-%a2, -(%sp)
+    lea GroupedPatternOrder(%pc), %a2
+    moveq #9, %d1
+.next_meter_tile:
+    moveq #0, %d0
+    move.b (%a2)+, %d0
+    lea LabelPatterns(%pc), %a1
+    adda.w %d0, %a1
+    .rept 8
+    move.l (%a1)+, (%a0)
+    .endr
+    dbra %d1, .next_meter_tile
+    bsr.w LoadHeartPickup
+    movem.l (%sp)+, %d0-%d1/%a1-%a2
+    move.w #0x1067, %d1
+.clear_after_art:
+    move.l %d0, (%a0)
+    dbra %d1, .clear_after_art
+    rts
+    .else
     /* Replay the display initialization's native clear, then populate the
        experimentally reserved patterns once per display initialization. */
 .clear_video:
@@ -380,6 +414,7 @@ LoadLabeledMeter:
     move.l #0x40000000, 4(%a0)
     move.l (%sp)+, %a1
     rts
+    .endif
     .else
     /* Replay the exact common HUD decompressor call at the guarded hook. */
     move.w #0x00bc, %d0
@@ -532,12 +567,22 @@ GroupedExtended:
     .org 0x400
 LoadHeartPickup:
     /* The cape actor alone references these original tiles at $BD40. */
+    .ifdef EnableSplitBootArt
+    lea HeartPickupPatterns(%pc), %a1
+    move.w #(HeartPickupPatternsEnd-HeartPickupPatterns)/16-1, %d1
+.copy_heart:
+    .rept 4
+    move.l (%a1)+, (%a0)
+    .endr
+    dbra %d1, .copy_heart
+    .else
     move.l #0x7d400002, 4(%a0)
     lea HeartPickupPatterns(%pc), %a1
     move.w #(HeartPickupPatternsEnd-HeartPickupPatterns)/4-1, %d1
 .copy_heart:
     move.l (%a1)+, (%a0)
     dbra %d1, .copy_heart
+    .endif
     rts
 HeartPickupPatterns:
     .incbin "genesis_heart_pickup.4bpp"

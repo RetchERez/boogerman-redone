@@ -12,7 +12,8 @@ case "$variant" in
     grouped) set -- ;;
     native-cape) set -- --defsym EnableNativeCapeIconProbe=1 ;;
     heart) set -- --defsym EnableHeartPickup=1 ;;
-    *) echo 'Expected grouped, native-cape, or heart renderer' >&2; exit 2 ;;
+    heart-split) set -- --defsym EnableHeartPickup=1 --defsym EnableSplitBootArt=1 ;;
+    *) echo 'Expected grouped, native-cape, heart, or heart-split renderer' >&2; exit 2 ;;
 esac
 
 cd work/private/m68k-tools
@@ -32,7 +33,7 @@ else
     trap 'rm -f "$scratch/genesis_hp_meter.4bpp" "$scratch/genesis_heart_pickup.4bpp" "$scratch/healthbar.o"; rmdir "$scratch"' EXIT
     art=--labeled-meter
     if [ "$variant" = native-cape ]; then art=--native-cape-count; fi
-    if [ "$variant" = heart ]; then
+    if [ "$variant" = heart ] || [ "$variant" = heart-split ]; then
         art=--heart-meter
         python3 "$project/tools/heart_pickup_tiles.py" genesis "$scratch/genesis_heart_pickup.4bpp"
     fi

@@ -30,13 +30,15 @@ SECOND_SAT_UPLOAD = {
 
 
 def assemble(rom, code, platform, target, labeled_meter=False, meter_tail=False, boot_sat=False,
-             heart_pickup=False):
+             heart_pickup=False, split_boot_art=False):
     if platform not in ('genesis', 'genesis-europe'):
         raise GuardError('Expected a Genesis revision')
     base = rom.read_bytes()
     verify_identity(base, platform)
     program = code.read_bytes()
     start, end = LABELED_CAVE if labeled_meter else CAVE
+    if split_boot_art and (platform != 'genesis-europe' or not boot_sat or not heart_pickup):
+        raise GuardError('Split boot art requires the exact European heart build')
     if heart_pickup:
         if not boot_sat or len(program) < 0x520:
             raise GuardError('Expected the boot-loaded heart pickup and grouped meter')
@@ -49,7 +51,10 @@ def assemble(rom, code, platform, target, labeled_meter=False, meter_tail=False,
     if boot_sat:
         if not labeled_meter or meter_tail:
             raise GuardError('The boot and SAT experiment requires its own labeled code')
-        if program[0x200:0x206] != BOOT_METER[1]:
+        boot_prefix = BOOT_METER[1]
+        if split_boot_art:
+            boot_prefix = bytes.fromhex('323c2eff') + boot_prefix
+        if not program[0x200:].startswith(boot_prefix):
             raise GuardError('Expected the display initialization replay in the assembled loader')
         offset, upload, after = SECOND_SAT_UPLOAD[platform]
         handler = program[0x300:]
@@ -89,10 +94,12 @@ if __name__ == '__main__':
     parser.add_argument('--meter-tail', action='store_true', help='Use the private persistent-SAT experiment')
     parser.add_argument('--boot-sat', action='store_true', help='Use the private boot loader and partial SAT experiment')
     parser.add_argument('--heart-pickup', action='store_true', help='Replace the health pickup graphics')
+    parser.add_argument('--split-boot-art', action='store_true',
+                        help='Write European HUD and pickup art during the display clear')
     args = parser.parse_args()
     if args.meter_tail and not args.labeled_meter:
         parser.error('--meter-tail requires --labeled-meter')
     if args.boot_sat and (not args.labeled_meter or args.meter_tail):
         parser.error('--boot-sat requires --labeled-meter and cannot be used with --meter-tail')
     print(json.dumps(assemble(args.rom, args.code, args.platform, args.target, args.labeled_meter,
-                              args.meter_tail, args.boot_sat, args.heart_pickup), indent=2))
+                              args.meter_tail, args.boot_sat, args.heart_pickup, args.split_boot_art), indent=2))
