@@ -2,12 +2,20 @@
 
 By RetchERezzed
 
+## Release layout
+
+Boogerman: Redone uses one repository for Genesis USA, Genesis Europe, SNES USA and SNES Europe. The planned v1.0 release has two BPS archives, one per console. Each archive has named USA and Europe folders. Each folder contains Redone Main, Health Bar Only, and the matching Default Health Cape options.
+
+The development builds are in QA. The release needs complete campaigns, route and rebalance checks, and verification of the exact shipping hashes. The repository remains private during this work. The final release will include original patch source, installation instructions, target hashes and QA results.
+
+Apply one clean-base BPS to the matching headerless cartridge dump. Apply an add-on only to the named source build. A clean-base patch and an add-on have different expected source hashes.
+
 This source checkpoint contains the exact-base builder, original health-bar code, and emulator probes used for the playable Healthbar Only development builds. See the QA reports for measured results and outstanding gates.
 
 ## Layout
 
 - `Boogerman_v1_Project/tools` contains the guarded BPS tools and original tile encoder. `manifests` are research-stage records.
-- `Boogerman_v1_Project/src` contains the independently assembled SNES and Genesis Healthbar Only source. `assemble_snes_h.py` and `assemble_genesis_h.py` assemble or stage guarded private candidate images. `tools/healthbar_tiles.py` generates the original labeled cape meter art.
+- `Boogerman_v1_Project/src` contains the independently assembled SNES and Genesis Health Bar Only source. `assemble_snes_h.py` and `assemble_genesis_h.py` assemble or stage guarded private candidate images. `tools/healthbar_tiles.py` and `tools/heart_pickup_tiles.py` generate the original HUD and pickup artwork.
 - `Boogerman_v1_Project/tests` exercises the guarded region matrix, synthetic BPS routes, and glyph logic.
 - `verify_inputs.py`, `run_baselines.py`, `genesis_password.py`, and the Lua scripts run local verification and probes. They use the ignored `private` subdirectory for inputs and capture data.
 - `genesis_trace_shim.c` uses the native CPU hooks in Genesis Plus GX commit `6f6d34f43e4bb691588361f99f0733b78424c698`. The ordinary mode reads and logs emulated state. The opt-in `REDONE_BONUS_FIXTURE` applies the documented native bonus-health state during the scripted first-stage route. The emulator itself is a separate dependency.
@@ -27,6 +35,7 @@ Python 3.10 or newer runs the guard tests. Pillow is optional for libretro scree
 ## Private candidate assembly
 
 - SNES requires Asar. Run `python Boogerman_v1_Project/tools/assemble_snes_h.py BASE ASAR NEW_PRIVATE_DIRECTORY`. The script verifies the base and edits, builds 2 bpp font tiles from original glyph source, and checks the exact changed ranges.
+- Add `--platform snes-europe` for the European base. The centered heart candidate uses `--cape-option --capacity-probe --labeled-meter --warm-status --heart-pickup --queued-heart-trial`. Review `AUDIT.md` for candidate hashes and timing results before selecting a build.
 - Genesis requires GNU binutils for m68k. Assemble `genesis_healthbar.s` with `-m68000`, then link with `--entry=DrawHealthbar -Ttext=0x2f1000 --oformat=binary`. Run `python Boogerman_v1_Project/tools/assemble_genesis_h.py TARGET BASE ASSEMBLED_CODE NEW_PRIVATE_ROM`. TARGET is `genesis` for USA or `genesis-europe` for Europe.
 - For the paired-sprite experiment, run `sh work/build_genesis_code.sh usa` or `sh work/build_genesis_code.sh europe` from the workspace root with the local m68k tools in `work/private/m68k-tools`. Pass `--labeled-meter --boot-sat` to the guarded Genesis assembler and supply the assembled regional code. `AUDIT.md` lists the private candidate hashes and campaign results.
 - `make_h_development_bps.py` accepts a reviewed private candidate and creates an exact-source development patch. Use the same revision selected for the used candidate. `--review`, `--trace`, and `--qa` record the verification before running the guarded builder. Gameplay and release approval are separate from BPS integrity.

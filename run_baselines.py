@@ -30,7 +30,7 @@ SNES_PASSWORDS = {
 def snes(options, toggle, password_probe, canary, cape_canary, mesen_path, ammo,
          candidate=None, bonus=False, password_steps=None, output=None, ram_init='AllZeros',
          capacity_fixture=False, credits_probe=False, debug_ending_probe=False, native_cape_test=0,
-         top_hud_test=False, plus_two_pickup=False, region='USA'):
+         top_hud_test=False, plus_two_pickup=False, region='USA', meter_audit=0):
     entry_bonus_test = int(os.environ.get('REDONE_SNES_ENTRY_BONUS', '0'))
     if entry_bonus_test not in (0, 3, 5):
         raise ValueError('Expected SNES entry bonus fixture output 3 or 5')
@@ -65,7 +65,7 @@ def snes(options, toggle, password_probe, canary, cape_canary, mesen_path, ammo,
         '__NATIVE_CAPE_TEST__', str(native_cape_test)).replace(
         '__TOP_HUD_TEST__', 'true' if top_hud_test else 'false').replace(
         '__PLUS_TWO_PICKUP__', 'true' if plus_two_pickup else 'false').replace(
-        '__ENTRY_BONUS_TEST__', str(entry_bonus_test))
+        '__ENTRY_BONUS_TEST__', str(entry_bonus_test)).replace('__METER_AUDIT__', str(meter_audit))
     if password_probe:
         steps = password_steps if password_steps is not None else SNES_PASSWORDS[password_probe]
         lua = lua.replace('PASSWORD_STEPS', ', '.join(map(str, steps)))
@@ -315,6 +315,8 @@ def main():
     parser.add_argument('--native-cape-test', type=int, choices=(2, 4), default=0,
                         help='Run the isolated SNES pickup CPU fixture at the given capacity')
     parser.add_argument('--top-hud-test', action='store_true', help='Probe the top-center BG3 cells in Mesen')
+    parser.add_argument('--meter-audit', type=int, choices=(2, 4), default=0,
+                        help='Measure visible heart update timing in the ordinary Mesen route')
     parser.add_argument('--plus-two-pickup', action='store_true', help='Expect capped +2 from the native fixture')
     parser.add_argument('--blastem-cpu-frame', type=int, choices=range(1886, 1889),
                         metavar='{1886,1887,1888}')
@@ -335,7 +337,7 @@ def main():
                  ram_init=args.snes_ram_init, capacity_fixture=args.capacity_fixture,
                  credits_probe=args.credits_probe, debug_ending_probe=args.debug_ending_probe,
                  native_cape_test=args.native_cape_test, top_hud_test=args.top_hud_test,
-                 plus_two_pickup=args.plus_two_pickup, region=args.region)
+                 plus_two_pickup=args.plus_two_pickup, region=args.region, meter_audit=args.meter_audit)
     else:
         genesis(args.target, args.region, args.core, args.options_probe, args.unpaused, args.genesis_candidate,
                 args.output, args.blastem_cpu_frame)

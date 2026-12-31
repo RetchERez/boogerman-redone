@@ -55,8 +55,8 @@ def assemble(rom, asar, staging, cape_option=False, capacity_probe=False, labele
         hooks[0x5558] = bytes.fromhex('208455')
     if queued_heart_trial:
         if not (heart_pickup and capacity_probe) or score_shadow_heart_trial:
-            raise GuardError('The VRAM queue trial requires the heart meter and capacity descriptor')
-        hooks[0x004E] = bytes.fromhex('a902008d0002')
+            raise GuardError('The dedicated HUD transfer trial requires the heart meter and capacity descriptor')
+        hooks[0x8165] = bytes.fromhex('4cb681')
         hooks[0x519E] = bytes.fromhex('8d020260')
     for offset, expected in hooks.items():
         if base[offset:offset + len(expected)] != expected:
@@ -149,7 +149,8 @@ if __name__ == '__main__':
     parser.add_argument('--heart-pickup', action='store_true', help='Use hearts for the meter and world pickup')
     trial = parser.add_mutually_exclusive_group()
     trial.add_argument('--score-shadow-heart-trial', action='store_true', help='Test meter preparation outside NMI')
-    trial.add_argument('--queued-heart-trial', action='store_true', help='Test a centered meter using the native VRAM queue')
+    trial.add_argument('--queued-heart-trial', action='store_true',
+                       help='Test a centered meter with a dedicated transfer when the native queue is empty')
     args = parser.parse_args()
     print(json.dumps(assemble(args.rom, args.asar, args.staging, args.cape_option,
                               args.capacity_probe, args.labeled_meter, args.warm_status, args.platform,

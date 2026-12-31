@@ -6,6 +6,8 @@ local bonus_fixture = __BONUS_FIXTURE__
 local capacity_fixture = __CAPACITY_FIXTURE__
 local native_cape_test = __NATIVE_CAPE_TEST__
 local plus_two_pickup = __PLUS_TWO_PICKUP__
+local meter_audit = __METER_AUDIT__
+local last_meter_event
 local top_hud_test = __TOP_HUD_TEST__
 local entry_bonus_test = __ENTRY_BONUS_TEST__
 local canary_vram = 0xF62C
@@ -342,6 +344,26 @@ emu.addEventCallback(function()
     end
     local hp = word(0x7E0EF8)
     local timer = word(0x7E0238)
+    if meter_audit > 0 and frame >= 1450 then
+        local vram = emu.memType.snesVideoRam
+        local base = (word(0x1309) + 0x2D) * 2
+        local filled = 0
+        local bonus = 0
+        for i = 0, 5 do
+            local address = base + i * 2
+            local tile = emu.read(address, vram) + 256 * emu.read(address + 1, vram)
+            if tile == 0x2477 then filled = filled + 1 end
+            if tile == 0x3879 then bonus = bonus + 1 end
+        end
+        local mode = word(0x12FE)
+        local status = word(0x0230)
+        local queue = word(0x02BE)
+        local event = string.format('%d,%d,%d,%d,%d', mode, status, hp, filled, bonus)
+        if event ~= last_meter_event then
+            print(string.format('METER_VISIBILITY,%d,%d,%s', frame, queue, event))
+            last_meter_event = event
+        end
+    end
     if frame >= 1500 and frame % 8 == 0 then
         print(string.format('CAPE_OUTPUT,%d,%04X,%04X,%04X,%04X',
             frame, hp, timer, word(0x7E3302), word(0x7E3304)))

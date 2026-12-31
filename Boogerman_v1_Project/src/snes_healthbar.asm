@@ -27,13 +27,10 @@ org $C04ECF
 
 if defined("EnableQueuedHeartTrial")
     assert read4($C0519E) == $6002028D, "Unexpected native HUD visibility commit"
-    assert read3($C0004E) == $0002A9, "Unexpected native phase 2 selector"
-    assert read3($C00051) == $02008D, "Unexpected native phase 2 publish"
+    assert read3($C08165) == $81B64C, "Unexpected native phase 2 queue tail"
     assert read4($C081B6) == $D002BEAC, "Unexpected native VRAM queue consumer"
-    assert read4($C01691) == $6B02BE8C, "Unexpected native VRAM queue count publication"
-    org $C0004E
-        jsr CommitQueuedPhase
-        nop #3
+    org $C08165
+        jmp FinishQueuedHealthbar
     org $C0519E
         jmp PrepareQueuedHealthbar
     org $C08183
@@ -394,22 +391,16 @@ endif
 endif
 
 if defined("EnableQueuedHeartTrial")
-CommitQueuedPhase:
+FinishQueuedHealthbar:
+    ldy $02BE
+    bne .native
     lda.l !HealthbarMap
-    bpl .publishPhase
-    php
-    phx
-    phy
-    xba
-    and #$007C
-    tax
-    jsr PublishHeartUpload
-    ply
-    plx
-    plp
-.publishPhase:
-    lda #$0002
-    sta $0200
+    bpl .idle
+    jmp TransferPendingHealthbar
+.native:
+    jmp $81BD
+.idle:
+    clc
     rts
 endif
 
@@ -536,8 +527,13 @@ assert HealthbarTilesEnd-HealthbarTiles == $0090
 assert pc() <= $C09400
 
 if defined("EnableHeartPickup")
+if defined("EnableQueuedHeartTrial")
+    assert pc() <= $C09244
+    org $C09244
+else
     assert pc() <= $C09240
     org $C09240
+endif
 LoadHeartPickup:
     jsr $514B
     php
@@ -588,36 +584,34 @@ endif
 
 if defined("EnableQueuedHeartTrial")
     assert pc() <= $C09340
-PublishHeartUpload:
-    ; Native producers have finished for this phase. Publish the count after
-    ; writing the record, and publish phase 2 only after this routine returns.
-    lda $0200
-    bne .done
-    ldy $02BE
-    cpy #$0020
-    bcs .done
-    tya
-    lsr
-    bcs .done
-    lda #$000C
-    sta $02C0,y
-    txa
+TransferPendingHealthbar:
+    ; The native queue is empty. Use its DMA channel without adding a record.
+    pha
+    xba
+    and #$007C
     clc
     adc.w #LabeledStrips
-    sta $02E0,y
-    lda #$00C0
-    sta $0300,y
+    sta $4302
+    lda #$000C
+    sta $4305
+    lda #$1801
+    sta $4300
     lda $1309
     clc
     adc #$002D
-    sta $0320,y
-    iny #2
-    sty $02BE
-    txa
-    xba
-    ora #!FirstGlyph
+    sta $2116
+    sep #$20
+    lda #$80
+    sta $2115
+    lda #$C0
+    sta $4304
+    lda #$01
+    sta $420B
+    rep #$20
+    pla
+    and #$7FFF
     sta.l !HealthbarMap
-.done:
+    clc
     rts
     assert pc() <= $C09380
 endif
