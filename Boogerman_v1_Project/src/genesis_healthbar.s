@@ -18,6 +18,11 @@
     .equ fade_status, 0x00ff0284
     .equ player_health, 0x00ff1a3e
     .equ recovery, 0x00ff0248
+    .ifdef EnableOwnedHeartHud
+    .equ normal_meter_pattern, 0x85fd
+    .else
+    .equ normal_meter_pattern, 0x85e0
+    .endif
     .set defined_capacity_spacing, 0
     .ifdef EnableCapacityProbe
     .ifndef EnableLabeledMeter
@@ -111,6 +116,9 @@ DrawGroupedMeter:
 .group_normal:
     cmpi.w #2, %d0
     bhi.s .hide_group_restored
+    .ifdef EnableOwnedHeartHud
+    bra.w DrawOwnedHeartPair
+    .endif
     add.w %d0, %d0
     add.w %d0, %d0
     add.w %d0, %d0
@@ -128,7 +136,7 @@ DrawGroupedMeter:
 .hide_group_restored:
     movem.l (%sp)+, %d0/%a0-%a1
 .hide_group:
-    cmpi.w #0x85e0, 0x1462(%a1)
+    cmpi.w #normal_meter_pattern, 0x1462(%a1)
     bne.s .hide_extended_group
     clr.w 0x1462(%a1)
 .hide_extended_group:
@@ -373,6 +381,9 @@ LoadLabeledMeter:
     dbra %d1, .next_meter_tile
     bsr.w LoadHeartPickup
     movem.l (%sp)+, %d0-%d1/%a1-%a2
+    .ifdef EnableOwnedHeartHud
+    bra.w FinishOwnedHeartClear
+    .endif
     move.w #0x1067, %d1
 .clear_after_art:
     move.l %d0, (%a0)
@@ -410,6 +421,10 @@ LoadLabeledMeter:
     .endif
     .ifdef EnableHeartPickup
     bsr.w LoadHeartPickup
+    .endif
+    .ifdef EnableOwnedHeartHud
+    move.l #0x7fa00002, 4(%a0)
+    bsr.w CopyOwnedHeartPatterns
     .endif
     move.l #0x40000000, 4(%a0)
     move.l (%sp)+, %a1
@@ -477,7 +492,7 @@ UploadSecondSat:
     bne.s .full_upload
     move.w #0x9338, 0xff3834
     .elseif use_grouped_sat_upload
-    cmpi.w #0x85e0, 0xff16e2
+    cmpi.w #normal_meter_pattern, 0xff16e2
     bne.s .full_upload
     cmpi.w #0x0180, 0xff16de
     bne.s .full_upload
@@ -587,4 +602,56 @@ LoadHeartPickup:
 HeartPickupPatterns:
     .incbin "genesis_heart_pickup.4bpp"
 HeartPickupPatternsEnd:
+    .endif
+
+    .ifdef EnableOwnedHeartHud
+    .org 0x540
+DrawOwnedHeartPair:
+    /* Tiles $5FD and $5FE are outside the native scene graphics upload.
+       Keep the original one-, two-, and three-heart screen positions. */
+    lea 0x145e(%a1), %a1
+    move.w #0x0090, (%a1)
+    clr.b 2(%a1)
+    move.l #0x85fd0118, 4(%a1)
+    move.l #0x85fd0120, 12(%a1)
+    clr.b 10(%a1)
+    subq.w #1, %d0
+    bmi.s .first_heart_only
+    move.w #0x0090, 8(%a1)
+    tst.w %d0
+    beq.s .restore
+    move.b #4, 10(%a1)
+    bra.s .restore
+.first_heart_only:
+    move.w #0x0180, 8(%a1)
+.restore:
+    movem.l (%sp)+, %d0/%a0-%a1
+    bra.w .group_done
+
+    .ifdef EnableSplitBootArt
+FinishOwnedHeartClear:
+    /* Continue the blanked display's native VRAM stream from $BE60. */
+    move.w #0x004f, %d1
+.clear_gap:
+    move.l %d0, (%a0)
+    dbra %d1, .clear_gap
+    move.l %a1, -(%sp)
+    bsr.s CopyOwnedHeartPatterns
+    movea.l (%sp)+, %a1
+    move.w #0x1007, %d1
+.clear_rest:
+    move.l %d0, (%a0)
+    dbra %d1, .clear_rest
+    rts
+    .endif
+CopyOwnedHeartPatterns:
+    lea LabelPatterns+64(%pc), %a1
+    .rept 8
+    move.l (%a1)+, (%a0)
+    .endr
+    lea LabelPatterns+128(%pc), %a1
+    .rept 8
+    move.l (%a1)+, (%a0)
+    .endr
+    rts
     .endif

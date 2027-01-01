@@ -1,4 +1,4 @@
-# Boogerman: Redone v1.0
+# Boogerman: Redone
 
 By RetchERezzed
 
@@ -6,7 +6,10 @@ By RetchERezzed
 
 Redone v1.0 adds a top-center heart HUD and replaces the health pickup artwork with hearts. Main keeps the cape red between the original damage flashes. Default Health Cape restores the original health-dependent colors. Both editions retain the original gameplay balance.
 
-Download one BPS ZIP for your console from [the v1.0 release](https://github.com/RetchERez/boogerman-redone/releases/tag/v1.0). Each ZIP has separate USA and Europe folders. See the [release QA report](RELEASE_QA.md) for tested cartridge revisions, results and coverage. Rebalance is reserved for a later version.
+Download the BPS ZIP for your console. Both ZIPs have USA and Europe folders.
+
+- [Genesis / Mega Drive v1.1](https://github.com/RetchERez/boogerman-redone/releases/tag/v1.1) fixes HUD hearts disappearing and health pickups displaying incorrect graphics in later stages. See the [v1.1 QA report](RELEASE_QA_V1.1.md) and [v1.1 build instructions](BUILD_GENESIS_V1.1.md).
+- [SNES v1.0](https://github.com/RetchERez/boogerman-redone/releases/tag/v1.0) remains the current SNES release. See the [v1.0 QA report](RELEASE_QA.md).
 
 Apply **Main** to the matching clean headerless cartridge dump. For the original cape colors, apply **Main with Default Health Cape** to a clean cartridge, or apply the **Default Health Cape for Main** add-on to the exact Main build. Choose one patching route.
 

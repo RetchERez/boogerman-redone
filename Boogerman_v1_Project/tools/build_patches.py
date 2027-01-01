@@ -246,12 +246,15 @@ def make_release(rom, platform, manifolder, out):
     return _build_release(rom, platform, manifolder, out, MODULES, STATES, ROUTES)
 
 
-def make_hud_release(rom, platform, manifolder, out):
+def make_hud_release(rom, platform, manifolder, out, *, version="1.0"):
     """Build the complete HUD release and its optional cape variants."""
-    return _build_release(rom, platform, manifolder, out, HUD_MODULES, HUD_STATES, HUD_ROUTES)
+    return _build_release(rom, platform, manifolder, out, HUD_MODULES, HUD_STATES, HUD_ROUTES, version=version)
 
 
-def _build_release(rom, platform, manifolder, out, modules, states, routes):
+def _build_release(rom, platform, manifolder, out, modules, states, routes, *, version="1.0"):
+    parts = version.split(".")
+    if len(parts) != 2 or any(not part.isascii() or not part.isdecimal() for part in parts):
+        raise GuardError("Expected a numeric major.minor version")
     base=rom.read_bytes()
     h=verify_identity(base,platform)
     if out.exists(): raise GuardError("Output exists; use a fresh directory")
@@ -275,8 +278,8 @@ def _build_release(rom, platform, manifolder, out, modules, states, routes):
     stage=pathlib.Path(tempfile.mkdtemp(prefix=".boogerman-build-",dir=out.parent))
     try:
         for frm,to,label in routes:
-            name=f"Boogerman_Redone_{platform}_{label}_v1.0.bps"
-            patch=bps_make(targets[frm],targets[to],f"Boogerman Redone {platform} v1.0 {frm} to {to}".encode())
+            name=f"Boogerman_Redone_{platform}_{label}_v{version}.bps"
+            patch=bps_make(targets[frm],targets[to],f"Boogerman Redone {platform} v{version} {frm} to {to}".encode())
             if bps_apply(targets[frm],patch)!=targets[to]: raise GuardError("Roundtrip failed")
             (stage/name).write_bytes(patch)
             report["patches"].append({"file":name,"from":frm,"to":to,"patch":hashes(patch),

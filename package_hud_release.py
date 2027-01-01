@@ -20,9 +20,9 @@ CONSOLES = {
 }
 
 
-def readme(console, reports):
+def readme(console, reports, *, version='1.0'):
     lines = [
-        f'# Boogerman: Redone v1.0 for {console}',
+        f'# Boogerman: Redone v{version} for {console}',
         '',
         'By RetchERezzed',
         '',
@@ -36,6 +36,11 @@ def readme(console, reports):
         '',
         'Start from the listed source for the patch you choose. Use one clean-base patch per cartridge.',
     ]
+    if console == 'Genesis' and version == '1.1':
+        lines.extend(('', '## v1.1 changes', '',
+                      'Fixed hearts disappearing or showing unrelated graphics in later areas. '
+                      'The HUD uses separate graphics tiles, and heart pickups use the original item loader. '
+                      'To update from v1.0, apply your chosen v1.1 patch to a fresh clean copy.'))
     for folder, report in reports:
         lines.extend(('', f'## {folder}', '',
                       '| Image | Bytes | CRC32 | SHA-256 |', '| --- | ---: | --- | --- |'))
@@ -46,7 +51,7 @@ def readme(console, reports):
     return '\n'.join(lines) + '\n'
 
 
-def package(roms, manifests, qa, output):
+def package(roms, manifests, qa, output, *, version='1.0', consoles=tuple(CONSOLES)):
     evidence = qa.read_text(encoding='utf-8')
     if not evidence.strip():
         raise GuardError('QA results file is empty')
@@ -57,21 +62,22 @@ def package(roms, manifests, qa, output):
         stage = Path(temporary)
         archives = stage / 'packages'
         archives.mkdir()
-        for console, revisions in CONSOLES.items():
+        for console in consoles:
+            revisions = CONSOLES[console]
             reports = []
-            name = f'Boogerman_Redone_{console}_v1.0.zip'
+            name = f'Boogerman_Redone_{console}_v{version}.zip'
             expected = {'README.md', 'QA.md'}
             with ZipFile(archives / name, 'x', compression=ZIP_DEFLATED) as archive:
                 for folder, platform, file in revisions:
                     work = stage / platform
-                    report = make_hud_release(roms / file, platform, manifests / platform, work)
+                    report = make_hud_release(roms / file, platform, manifests / platform, work, version=version)
                     for patch in report['patches']:
                         filename = patch['file']
                         member = f'{folder}/{filename}'
                         archive.write(work / filename, member)
                         expected.add(member)
                     reports.append((folder, report))
-                archive.writestr('README.md', readme(console, reports))
+                archive.writestr('README.md', readme(console, reports, version=version))
                 archive.writestr('QA.md', evidence)
             with ZipFile(archives / name) as archive:
                 if archive.testzip() is not None or set(archive.namelist()) != expected:

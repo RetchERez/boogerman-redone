@@ -1,0 +1,7 @@
+platform,from,to,status,source_crc32,target_crc32,independent_patcher,target_sha256
+Genesis,clean,H,PASS_RELEASE,1A7A2BEC,B79A3214,Floating IPS v198 --exact,02d318c10e272478b6840f2df36fefb6d24df930b380ffeac685e94a4137fe9a
+Genesis,clean,HV,PASS_RELEASE,1A7A2BEC,3B217CF1,Floating IPS v198 --exact,72b7bb364f428b0fe1f959194564522c484b57b4b3eafcb08d1942d371cf3d12
+Genesis,H,HV,PASS_RELEASE,B79A3214,3B217CF1,Floating IPS v198 --exact,72b7bb364f428b0fe1f959194564522c484b57b4b3eafcb08d1942d371cf3d12
+Genesis Europe,clean,H,PASS_RELEASE,DBC4340C,DD6B8DFD,Floating IPS v198 --exact,4ac94130ac69308eba55533b48cb719fde819b11b917c1a7bfbf50fb2173f209
+Genesis Europe,clean,HV,PASS_RELEASE,DBC4340C,B52B08B3,Floating IPS v198 --exact,d8a697f9fb7b225cacc050c16a2da221965c6a137d5ad7bf33cf013b30ffad97
+Genesis Europe,H,HV,PASS_RELEASE,DD6B8DFD,B52B08B3,Floating IPS v198 --exact,d8a697f9fb7b225cacc050c16a2da221965c6a137d5ad7bf33cf013b30ffad97
