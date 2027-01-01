@@ -41,6 +41,11 @@ def readme(console, reports, *, version='1.0'):
                       'Fixed hearts disappearing or showing unrelated graphics in later areas. '
                       'The HUD uses separate graphics tiles, and heart pickups use the original item loader. '
                       'To update from v1.0, apply your chosen v1.1 patch to a fresh clean copy.'))
+    if console == 'Genesis' and version == '1.2':
+        lines.extend(('', '## v1.2 changes', '',
+                      'The top-center heart meter uses larger, brighter icons. '
+                      'Red hearts show regular health and gold marks the earned bonus. '
+                      'To update, apply your chosen v1.2 patch to a fresh clean copy.'))
     for folder, report in reports:
         lines.extend(('', f'## {folder}', '',
                       '| Image | Bytes | CRC32 | SHA-256 |', '| --- | ---: | --- | --- |'))

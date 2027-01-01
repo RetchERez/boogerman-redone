@@ -93,6 +93,17 @@ HEART = ('01101100', '12313310', '13333310', '13333310',
          '01333100', '00131000', '00010000', '00000000')
 BONUS_HEART = (*HEART[:1], '12313312', *HEART[2:])
 HEART_TILES = (BLANK, BLANK, HEART, BLANK, BONUS_HEART)
+LARGE_HEART = (
+    '03303300',
+    '32333230',
+    '33333330',
+    '33333330',
+    '13333310',
+    '01333100',
+    '00131000',
+    '00030000',
+)
+LARGE_HEART_TILES = (BLANK, BLANK, LARGE_HEART, BLANK, LARGE_HEART)
 
 
 def encode_genesis(tile):
@@ -156,13 +167,16 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--labeled-meter', action='store_true')
     parser.add_argument('--native-cape-count', action='store_true')
-    parser.add_argument('--heart-meter', action='store_true')
+    hearts = parser.add_mutually_exclusive_group()
+    hearts.add_argument('--heart-meter', action='store_true')
+    hearts.add_argument('--large-heart-meter', action='store_true')
     args = parser.parse_args()
     encode = encode_genesis if args.platform == 'genesis' else encode_snes
-    if args.heart_meter and args.platform == 'genesis':
+    if (args.heart_meter or args.large_heart_meter) and args.platform == 'genesis':
         colors = ('0FDE', '0FDE', '0FBC', '0FDE', '0FDA')
+        glyphs = LARGE_HEART_TILES if args.large_heart_meter else HEART_TILES
         tiles = tuple(tuple(row.translate(str.maketrans('0123', color)) for row in tile)
-                      for tile, color in zip(HEART_TILES, colors, strict=True))
+                      for tile, color in zip(glyphs, colors, strict=True))
     elif args.native_cape_count:
         palette = str.maketrans('0123', '0FDA') if args.platform == 'genesis' else str.maketrans('0123', '0312')
         tiles = tuple(tuple(row.translate(palette) for row in tile) for tile in HEALTH_DIGITS)

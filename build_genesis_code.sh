@@ -13,7 +13,9 @@ case "$variant" in
     native-cape) set -- --defsym EnableNativeCapeIconProbe=1 ;;
     heart) set -- --defsym EnableHeartPickup=1 ;;
     heart-split) set -- --defsym EnableHeartPickup=1 --defsym EnableSplitBootArt=1 ;;
-    *) echo 'Expected grouped, native-cape, heart, or heart-split renderer' >&2; exit 2 ;;
+    heart-v1.1|heart-v1.2) set -- --defsym EnableHeartPickup=1 --defsym EnableOwnedHeartHud=1 ;;
+    heart-split-v1.1|heart-split-v1.2) set -- --defsym EnableHeartPickup=1 --defsym EnableSplitBootArt=1 --defsym EnableOwnedHeartHud=1 ;;
+    *) echo 'Unknown Genesis renderer' >&2; exit 2 ;;
 esac
 
 cd work/private/m68k-tools
@@ -33,10 +35,13 @@ else
     trap 'rm -f "$scratch/genesis_hp_meter.4bpp" "$scratch/genesis_heart_pickup.4bpp" "$scratch/healthbar.o"; rmdir "$scratch"' EXIT
     art=--labeled-meter
     if [ "$variant" = native-cape ]; then art=--native-cape-count; fi
-    if [ "$variant" = heart ] || [ "$variant" = heart-split ]; then
+    case "$variant" in
+    heart*)
         art=--heart-meter
+        case "$variant" in *v1.2) art=--large-heart-meter ;; esac
         python3 "$project/tools/heart_pickup_tiles.py" genesis "$scratch/genesis_heart_pickup.4bpp"
-    fi
+        ;;
+    esac
     python3 "$project/tools/healthbar_tiles.py" genesis "$scratch/genesis_hp_meter.4bpp" "$art"
     ./assemble -m68000 --defsym EnableCapeOption=1 --defsym EnableCapacityProbe=1 \
         --defsym EnableLabeledMeter=1 --defsym EnableMeterTailProbe=1 \

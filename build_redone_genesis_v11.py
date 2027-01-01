@@ -1,4 +1,4 @@
-"""Build the verified Redone v1.1 Genesis archive from clean private ROMs."""
+"""Build a verified Redone Genesis archive from clean private ROMs."""
 
 import argparse
 import json
@@ -25,15 +25,29 @@ VERIFIED = {
         'd8a697f9fb7b225cacc050c16a2da221965c6a137d5ad7bf33cf013b30ffad97',
     ),
 }
+VERIFIED_V12 = {
+    'genesis': (
+        'usa-heart-v1.2.code',
+        'c00b1e6e6f91e4b13a70f4eab051f64f8359feadda822fb340225b3ce53e528f',
+        'cb634eca9c255d66f9a438e4f9bfa0fdd9b5f28bee935443f06b998b6ec54f0a',
+    ),
+    'genesis-europe': (
+        'europe-heart-split-v1.2.code',
+        'a2b29d5723d25666166637328f3fc31d3768074ac93f8d843c802c0ca28c4338',
+        '7729938fca1e53d5609ef9774037d9eca61fbb63e310741cde29ca1189c1ee9b',
+    ),
+}
+REVISIONS = {'1.1': VERIFIED, '1.2': VERIFIED_V12}
 
 
-def prepare_manifests(rom, code_dir, platform, scratch):
+def prepare_manifests(rom, code_dir, platform, scratch, version):
     base = rom.read_bytes()
     verify_identity(base, platform)
     hud, cape = load_manifests(PROJECT / 'manifests' / platform, platform, ('H', 'V'))
     checked_edits(base, platform, (hud, cape), required=('H', 'V'))
 
-    code_file, expected_main, expected_cape = VERIFIED[platform]
+    code_file, expected_main, expected_cape = REVISIONS[version][platform]
+    qa_id = f'V{version.replace(".", "")}-GENESIS-HUD'
     stage = scratch / platform
     stage.mkdir()
     trial = stage / 'assembled.md'
@@ -52,8 +66,7 @@ def prepare_manifests(rom, code_dir, platform, scratch):
             continue  # v1.1 uses the native actor unchanged
         end = start + len(bytes.fromhex(row['expected']))
         if assembled[start:end] != base[start:end]:
-            edits.append({**row, 'replacement': assembled[start:end].hex(),
-                          'qa_id': 'V11-GENESIS-HUD'})
+            edits.append({**row, 'replacement': assembled[start:end].hex(), 'qa_id': qa_id})
     address, resource = genesis_resource(base, RESOURCE)
     if (address, len(resource)) != (0x10B28A, 1755):
         raise GuardError('Unexpected native health pickup resource range')
@@ -64,13 +77,13 @@ def prepare_manifests(rom, code_dir, platform, scratch):
         'replacement': pickup.hex(),
         'purpose': 'Use original heart artwork in the native health pickup stream',
         'trace_id': 'V11-GENESIS-RESOURCE-BD',
-        'qa_id': 'V11-GENESIS-HUD',
+        'qa_id': qa_id,
     })
-    hud.update(edits=edits, review='Verified v1.1 owned heart HUD tiles and native pickup loader.')
+    hud.update(edits=edits, review=f'Verified v{version} heart HUD tiles and native pickup loader.')
     changes = checked_edits(base, platform, (hud, cape), required=('H', 'V'))
     for modules, expected in ((('H',), expected_main), (('H', 'V'), expected_cape)):
         if hashes(compose(base, platform, changes, modules))['sha256'] != expected:
-            raise GuardError(f'{platform} composed image differs from the verified v1.1 image')
+            raise GuardError(f'{platform} composed image differs from the verified v{version} image')
     for manifest in (hud, cape):
         (stage / (manifest['module'] + '.json')).write_text(
             json.dumps(manifest, indent=2) + '\n', encoding='utf-8'
@@ -80,16 +93,17 @@ def prepare_manifests(rom, code_dir, platform, scratch):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('roms', type=Path, help='Folder containing genesis_usa.md and genesis_europe.md')
-    parser.add_argument('assembled_code', type=Path, help='Folder with both v1.1 assembled HUD binaries')
+    parser.add_argument('assembled_code', type=Path, help='Folder with both assembled HUD binaries')
     parser.add_argument('qa', type=Path)
     parser.add_argument('output', type=Path, help='New release directory')
+    parser.add_argument('--version', choices=REVISIONS, default='1.1')
     args = parser.parse_args()
     try:
-        with TemporaryDirectory(prefix='redone-v11-') as temporary:
+        with TemporaryDirectory(prefix='redone-genesis-') as temporary:
             scratch = Path(temporary)
             for _, platform, name in CONSOLES['Genesis']:
-                prepare_manifests(args.roms / name, args.assembled_code, platform, scratch)
-            package(args.roms, scratch, args.qa, args.output, version='1.1', consoles=('Genesis',))
+                prepare_manifests(args.roms / name, args.assembled_code, platform, scratch, args.version)
+            package(args.roms, scratch, args.qa, args.output, version=args.version, consoles=('Genesis',))
     except (GuardError, OSError, ValueError, KeyError) as error:
         parser.exit(2, f'BLOCKED: {error}\n')
 

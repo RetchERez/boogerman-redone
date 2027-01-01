@@ -6,23 +6,23 @@ By RetchERezzed
 
 | Console | Current version | Regions | Download |
 | --- | --- | --- | --- |
-| **Sega Genesis / Mega Drive** | **v1.1** | USA and Europe | [Genesis BPS ZIP](https://github.com/RetchERez/boogerman-redone/releases/download/v1.1/Boogerman_Redone_Genesis_v1.1.zip) · [Release notes](https://github.com/RetchERez/boogerman-redone/releases/tag/v1.1) |
+| **Sega Genesis / Mega Drive** | **v1.2** | USA and Europe | [Genesis BPS ZIP](https://github.com/RetchERez/boogerman-redone/releases/download/v1.2/Boogerman_Redone_Genesis_v1.2.zip) · [Release notes](https://github.com/RetchERez/boogerman-redone/releases/tag/v1.2) |
 | **Super Nintendo (SNES)** | **v1.0** | USA and Europe | [SNES BPS ZIP](https://github.com/RetchERez/boogerman-redone/releases/download/v1.0/Boogerman_Redone_SNES_v1.0.zip) · [Release notes](https://github.com/RetchERez/boogerman-redone/releases/tag/v1.0) |
 
-Each ZIP has a separate folder for USA and Europe. Genesis v1.1 fixes the heart HUD and pickup graphics in later stages. SNES v1.0 is the current Super Nintendo release.
+Each ZIP has a separate folder for USA and Europe. Genesis v1.2 makes the top-center hearts larger and carries forward the graphics fix from v1.1. SNES v1.0 is the current Super Nintendo release.
 
 ## Install
 
 1. Open the folder that matches your ROM's region.
 2. Apply **Main** to a clean, headerless ROM with a BPS patcher. Choose **Main with Default Health Cape** instead if you prefer the original health-dependent cape colors.
 
-The separate **Default Health Cape for Main** add-on is for a ROM already patched with Main from the same console, region, and version. If you're updating Genesis from v1.0, start with a clean ROM.
+The separate **Default Health Cape for Main** add-on is for a ROM already patched with Main from the same console, region, and version. To update Genesis from an older version, start with a clean ROM.
 
 Redone adds a heart HUD and replaces cape pickups with hearts while keeping the original gameplay balance.
 
 ## Source and QA
 
-- Genesis v1.1 [build instructions](BUILD_GENESIS_V1.1.md) and [QA results](RELEASE_QA_V1.1.md)
+- Genesis v1.2 [build instructions](BUILD_GENESIS_V1.2.md) and [QA results](RELEASE_QA_V1.2.md)
 - SNES v1.0 [QA results](RELEASE_QA.md)
 
 ## Layout
