@@ -2,18 +2,28 @@
 
 By RetchERezzed
 
-## Release layout
+## Download for your console
 
-Redone v1.0 adds a top-center heart HUD and replaces the health pickup artwork with hearts. Main keeps the cape red between the original damage flashes. Default Health Cape restores the original health-dependent colors. Both editions retain the original gameplay balance.
+| Console | Current version | Regions | Download |
+| --- | --- | --- | --- |
+| **Sega Genesis / Mega Drive** | **v1.1** | USA and Europe | [Genesis BPS ZIP](https://github.com/RetchERez/boogerman-redone/releases/download/v1.1/Boogerman_Redone_Genesis_v1.1.zip) · [Release notes](https://github.com/RetchERez/boogerman-redone/releases/tag/v1.1) |
+| **Super Nintendo (SNES)** | **v1.0** | USA and Europe | [SNES BPS ZIP](https://github.com/RetchERez/boogerman-redone/releases/download/v1.0/Boogerman_Redone_SNES_v1.0.zip) · [Release notes](https://github.com/RetchERez/boogerman-redone/releases/tag/v1.0) |
 
-Download the BPS ZIP for your console. Both ZIPs have USA and Europe folders.
+Each ZIP has a separate folder for USA and Europe. Genesis v1.1 fixes the heart HUD and pickup graphics in later stages. SNES v1.0 is the current Super Nintendo release.
 
-- [Genesis / Mega Drive v1.1](https://github.com/RetchERez/boogerman-redone/releases/tag/v1.1) fixes HUD hearts disappearing and health pickups displaying incorrect graphics in later stages. See the [v1.1 QA report](RELEASE_QA_V1.1.md) and [v1.1 build instructions](BUILD_GENESIS_V1.1.md).
-- [SNES v1.0](https://github.com/RetchERez/boogerman-redone/releases/tag/v1.0) remains the current SNES release. See the [v1.0 QA report](RELEASE_QA.md).
+## Install
 
-Apply **Main** to the matching clean headerless cartridge dump. For the original cape colors, apply **Main with Default Health Cape** to a clean cartridge, or apply the **Default Health Cape for Main** add-on to the exact Main build. Choose one patching route.
+1. Open the folder that matches your ROM's region.
+2. Apply **Main** to a clean, headerless ROM with a BPS patcher. Choose **Main with Default Health Cape** instead if you prefer the original health-dependent cape colors.
 
-The source includes the exact-base builder, original HUD and pickup art code, and the emulator probes used to review the builds.
+The separate **Default Health Cape for Main** add-on is for a ROM already patched with Main from the same console, region, and version. If you're updating Genesis from v1.0, start with a clean ROM.
+
+Redone adds a heart HUD and replaces cape pickups with hearts while keeping the original gameplay balance.
+
+## Source and QA
+
+- Genesis v1.1 [build instructions](BUILD_GENESIS_V1.1.md) and [QA results](RELEASE_QA_V1.1.md)
+- SNES v1.0 [QA results](RELEASE_QA.md)
 
 ## Layout
 
